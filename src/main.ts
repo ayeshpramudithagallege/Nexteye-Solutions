@@ -2,39 +2,59 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import './fonts.css';
 import './style.css';
-import { projects } from './projects.js';
+import { designs } from './data/portfolio';
+import { copy } from './data/site';
+import {
+  featuredClients,
+  findView,
+  initForm,
+  initPortfolio,
+  renderAbout,
+  renderContact,
+  renderFeatured,
+  renderPortfolio,
+  renderProcess,
+  renderServices,
+  renderTicker,
+} from './components/sections';
+import { $, $$, clamp, pad } from './components/utils';
+import { openLightbox, openView, setViewerHooks } from './components/viewer';
 
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const desktop = matchMedia('(min-width: 901px)');
 
 document.documentElement.classList.add('is-loading');
-$('[data-year]').textContent = new Date().getFullYear();
+$('[data-year]').textContent = String(new Date().getFullYear());
+
+/* ---------------- Content from src/data ---------------- */
+$('[data-hero-lede]').textContent = copy.heroLede;
+renderTicker();
+renderAbout();
+renderServices();
+renderFeatured();
+renderPortfolio();
+renderProcess();
+renderContact();
+initForm();
 
 /* ---------------- Iris detail ---------------- */
 {
-  const g = $('.iris-lines');
   let d = '';
   for (let i = 0; i < 72; i++) {
     const a = (i / 72) * Math.PI * 2;
     const r1 = 66 + (i % 3) * 4, r2 = 140 - (i % 5) * 6;
     d += `M${300 + Math.cos(a) * r1} ${300 + Math.sin(a) * r1}L${300 + Math.cos(a) * r2} ${300 + Math.sin(a) * r2}`;
   }
-  g.innerHTML = `<path d="${d}" stroke-width="1.2"/>`;
+  $('.iris-lines').innerHTML = `<path d="${d}" stroke-width="1.2"/>`;
 }
 
 /* ---------------- Aperture blades ---------------- */
-const blades = (() => {
-  const g = $('[data-blades]');
-  g.innerHTML = Array.from({ length: 6 }, () => '<path d="M-320 0H320V-340H-320Z"/>').join('');
-  return $$('path', g);
-})();
+const bladeGroup = $('[data-blades]');
+bladeGroup.innerHTML = Array.from({ length: 6 }, () => '<path d="M-320 0H320V-340H-320Z"/>').join('');
+const blades = $$<SVGPathElement>('path', bladeGroup);
 const fstop = $('[data-fstop]');
 const openLbl = $('[data-open]');
-function setAperture(o) {
-  // o: 0 closed -> 1 open
+function setAperture(o: number) {
   const d = 6 + o * 150, twist = 18 + o * 26;
   blades.forEach((b, i) => b.setAttribute('transform', `translate(250 250) rotate(${i * 60 + twist}) translate(0 ${-d})`));
   const f = [16, 11, 8, 5.6, 4, 2.8, 2, 1.4][Math.min(7, Math.floor(o * 8))];
@@ -43,48 +63,36 @@ function setAperture(o) {
 }
 setAperture(reduce ? 1 : 0);
 
-/* ---------------- Projects ---------------- */
-const track = $('[data-track]');
-track.innerHTML = projects
-  .map(
-    (p, i) => `
-  <article class="project" style="--bg:${p.bg};--pi:${i}">
-    <div class="project__media">
-      ${p.art}
-      <span class="project__tag">${p.tag}</span>
-      <p class="project__stat">${p.stat}<small>${p.statLabel}</small></p>
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-    </div>
-    <div class="project__body">
-      <div><h3>${p.title}</h3><p class="project__meta">${p.meta}</p></div>
-      <span class="project__idx">${String(i + 1).padStart(2, '0')}</span>
-    </div>
-  </article>`
-  )
-  .join('');
-$('[data-work-total]').textContent = String(projects.length).padStart(2, '0');
-
-/* ---------------- Manifesto words ---------------- */
+/* ---------------- About: words light up ---------------- */
 const words = (() => {
   const el = $('[data-words]');
-  const hl = new Set(['one', 'view:', 'one', 'team']);
-  el.innerHTML = el.textContent
-    .trim()
-    .split(/\s+/)
-    .map((w) => `<span class="w${hl.has(w.toLowerCase()) ? ' hl' : ''}">${w}</span>`)
-    .join(' ');
+  const hl = new Set(copy.aboutHighlight.map((w) => w.toLowerCase()));
+  const clean = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, '');
+  const list = (el.textContent ?? '').trim().split(/\s+/);
+  // highlight the phrase only where all its words appear in sequence
+  const n = copy.aboutHighlight.length;
+  const marked = new Set<number>();
+  list.forEach((_, i) => {
+    if (list.slice(i, i + n).map(clean).join(' ') === copy.aboutHighlight.join(' ').toLowerCase())
+      for (let k = 0; k < n; k++) marked.add(i + k);
+  });
+  el.innerHTML = list.map((w, i) => `<span class="w${marked.has(i) && hl.has(clean(w)) ? ' hl' : ''}">${w}</span>`).join(' ');
   return $$('.w', el);
 })();
 
 /* ---------------- Reveal on view ---------------- */
-$$('.section-head > .label, .step, .contact__grid > *, .manifesto__foot > div').forEach((el, i) => {
+$$('.section-head > .label, .step, .contact__grid > *, .manifesto__foot > div, .tabs, .panels').forEach((el, i) => {
   el.classList.add('reveal');
   el.style.setProperty('--d', `${(i % 4) * 0.08}s`);
 });
-const io = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
-  { rootMargin: '0px 0px -10% 0px' }
-);
+const once = (cls: string, opts: IntersectionObserverInit) => {
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add(cls), io.unobserve(e.target))),
+    opts
+  );
+  return io;
+};
+const io = once('in', { rootMargin: '0px 0px -10% 0px' });
 $$('.reveal').forEach((el) => io.observe(el));
 
 /* ---------------- Counters ---------------- */
@@ -92,10 +100,10 @@ const countIO = new IntersectionObserver((entries) =>
   entries.forEach((e) => {
     if (!e.isIntersecting) return;
     countIO.unobserve(e.target);
-    const el = e.target, to = +el.dataset.count, suf = el.dataset.suffix || '';
-    if (reduce) return (el.textContent = to + suf);
+    const el = e.target as HTMLElement, to = Number(el.dataset.count), suf = el.dataset.suffix ?? '';
+    if (reduce) return void (el.textContent = to + suf);
     const t0 = performance.now();
-    const tick = (t) => {
+    const tick = (t: number) => {
       const k = clamp((t - t0) / 1400);
       el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))) + suf;
       if (k < 1) requestAnimationFrame(tick);
@@ -105,109 +113,125 @@ const countIO = new IntersectionObserver((entries) =>
 );
 $$('[data-count]').forEach((el) => countIO.observe(el));
 
+/* ---------------- Smooth scrolling ---------------- */
+const lenis = reduce ? null : new Lenis({ lerp: 0.1, wheelMultiplier: 0.9, anchors: { offset: 0 } });
+const scrollToEl = (el: HTMLElement) => (lenis ? lenis.scrollTo(el, { offset: 0 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
+
 /* ---------------- Nav ---------------- */
 const nav = $('[data-nav]');
 const burger = $('[data-burger]');
 const menu = $('[data-menu]');
-const setMenu = (open) => {
-  burger.setAttribute('aria-expanded', open);
-  menu.hidden = !open;
-  document.body.style.overflow = open ? 'hidden' : '';
-  lenis && (open ? lenis.stop() : lenis.start());
+const lockScroll = (on: boolean) => {
+  document.body.style.overflow = on ? 'hidden' : '';
+  if (lenis) on ? lenis.stop() : lenis.start();
 };
-burger.addEventListener('click', () => setMenu(menu.hidden));
+const setMenu = (open: boolean) => {
+  burger.setAttribute('aria-expanded', String(open));
+  menu.hidden = !open;
+  lockScroll(open);
+};
+burger.addEventListener('click', () => setMenu(menu.hidden === true));
 $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-// nav colour follows whichever section sits under it (observer, not per-frame layout reads)
 const themeIO = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.isIntersecting && (nav.dataset.on = e.target.dataset.theme)),
+  (entries) => entries.forEach((e) => e.isIntersecting && (nav.dataset.on = (e.target as HTMLElement).dataset.theme)),
   { rootMargin: '-32px 0px -96% 0px' }
 );
 $$('[data-theme]').forEach((s) => themeIO.observe(s));
 
-// which scroll-driven sections are on screen: the frame loop skips the rest
-const visible = new Set();
+const visible = new Set<Element>();
 const visIO = new IntersectionObserver((entries) =>
   entries.forEach((e) => {
-    visible[e.isIntersecting ? 'add' : 'delete'](e.target);
+    if (e.isIntersecting) visible.add(e.target);
+    else visible.delete(e.target);
     if (e.target.classList.contains('hero')) e.target.classList.toggle('is-off', !e.isIntersecting);
   })
 );
 
-/* ---------------- Form ---------------- */
-$('[data-form]').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const f = e.currentTarget;
-  let ok = true;
-  $$('[required]', f).forEach((i) => {
-    const bad = !i.value.trim();
-    i.setAttribute('aria-invalid', bad);
-    if (bad) ok = false;
-  });
-  $('[data-status]').textContent = ok
-    ? 'Thanks — we’ll be in touch within one working day.'
-    : 'Please add your name and a way to reach you.';
-  if (ok) f.reset();
+/* ---------------- Project view, deep links, lightbox ---------------- */
+setViewerHooks({
+  onOpen: () => lockScroll(true),
+  onClose: () => {
+    lockScroll(false);
+    if (location.hash.startsWith('#view/')) history.replaceState(null, '', location.pathname + location.search);
+  },
 });
+function showView(id: string) {
+  const v = findView(id);
+  if (!v) return;
+  openView(v);
+  history.replaceState(null, '', `#view/${id}`);
+}
+document.addEventListener('click', (e) => {
+  const t = e.target as HTMLElement;
+  const card = t.closest<HTMLElement>('[data-view]');
+  if (card) return showView(card.dataset.view!);
+  const design = t.closest<HTMLElement>('[data-design]');
+  if (design) {
+    // only the designs visible under the current filter
+    const grid = design.parentElement!;
+    const shown = $$<HTMLElement>('[data-design]', grid).filter((d) => !d.hidden);
+    const list = shown.map((d) => designs[Number(d.dataset.design)].image);
+    return openLightbox(list, shown.indexOf(design));
+  }
+});
+if (location.hash.startsWith('#view/')) showView(decodeURIComponent(location.hash.slice(6)));
+
+/* ---------------- Portfolio tabs ---------------- */
+const selectTab = initPortfolio(() => requestAnimationFrame(measure));
+$$('[data-goto-tab]').forEach((a) =>
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    selectTab(a.dataset.gotoTab!);
+    scrollToEl($('#portfolio'));
+  })
+);
 
 /* ---------------- Motion layer ---------------- */
-// smooth, weighted scrolling (native scrolling kept on touch and for reduced motion)
-const lenis = reduce ? null : new Lenis({ lerp: 0.1, wheelMultiplier: 0.9, anchors: { offset: 0 } });
-
-// split headings into masked words, keeping <em>, <span> and <br>
-function splitWords(el) {
+function splitWords(el: HTMLElement) {
   let i = 0;
-  const walk = (node) => {
+  const walk = (node: Node) => {
     [...node.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
+      if (n.nodeType === Node.TEXT_NODE) {
         const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach((part) => {
+        (n.textContent ?? '').split(/(\s+)/).forEach((part) => {
           if (!part) return;
-          if (/^\s+$/.test(part)) return frag.append(' ');
+          if (/^\s+$/.test(part)) return void frag.append(' ');
           const w = document.createElement('span');
           w.className = 'wm';
-          w.innerHTML = `<span style="--wi:${i++}">${part}</span>`;
+          const inner = document.createElement('span');
+          inner.style.setProperty('--wi', String(i++));
+          inner.textContent = part;
+          w.append(inner);
           frag.append(w);
         });
         n.replaceWith(frag);
-      } else if (n.nodeType === 1 && n.tagName !== 'BR' && n.tagName !== 'svg') walk(n);
+      } else if (n instanceof Element && n.tagName !== 'BR' && n.tagName !== 'svg') walk(n);
     });
   };
   walk(el);
   el.classList.add('split');
 }
-const splitIO = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), splitIO.unobserve(e.target))),
-  { rootMargin: '0px 0px -12% 0px' }
-);
+const splitIO = once('in', { rootMargin: '0px 0px -12% 0px' });
 $$('.section-head h2, .work__head h2, .contact h2, .card h3, .step h3').forEach((h) => {
   splitWords(h);
   splitIO.observe(h);
 });
 
-// service cards: line art draws in, copy follows
-$$('.card__art').forEach((art) => {
+$$('.card__art').forEach((artEl) => {
   let k = 0;
-  art.querySelectorAll('path, rect, circle, line').forEach((sh) => {
+  artEl.querySelectorAll<SVGElement>('path, rect, circle, line, ellipse').forEach((sh) => {
     if (sh.getAttribute('stroke-dasharray')) return;
     sh.setAttribute('pathLength', '1');
-    sh.style.setProperty('--k', k++);
+    sh.style.setProperty('--k', String(k++));
   });
 });
-const cardIO = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), cardIO.unobserve(e.target))),
-  { threshold: 0.3 }
-);
+const cardIO = once('in', { threshold: 0.3 });
 $$('.card').forEach((c) => cardIO.observe(c));
+// threshold 0 + margin: these sections can be many screens tall, so a ratio threshold may never be reached
+const workIO = once('in', { rootMargin: '0px 0px -35% 0px' });
+$$('[data-hscroll], .panels').forEach((el) => workIO.observe(el));
 
-// project cards open like a shutter when the gallery arrives
-const workIO = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), workIO.unobserve(e.target))),
-  { threshold: 0.25 }
-);
-workIO.observe($('[data-hscroll]'));
-
-// magnetic buttons (mouse only)
 if (!reduce && matchMedia('(pointer: fine)').matches) {
   $$('.btn').forEach((b) => {
     b.addEventListener('pointermove', (e) => {
@@ -234,6 +258,7 @@ const ticker = $('[data-ticker]');
 const manifesto = $('[data-manifesto]');
 const cards = $$('.card');
 const work = $('[data-hscroll]');
+const track = $('[data-track]');
 const workBar = $('[data-work-bar]');
 const workIdx = $('[data-work-index]');
 const steps = $('[data-steps]');
@@ -241,9 +266,12 @@ const stepEls = $$('.step');
 const contactBig = $('.contact__big');
 const tickerSec = $('.ticker');
 const services = $('.services');
-const projectEls = $$('.project');
-let projCenters = [];
-[hero, tickerSec, manifesto, services, work, steps, contactBig].forEach((el) => visIO.observe(el));
+const projectEls = $$('.project', track);
+const total = featuredClients.length;
+let projCenters: number[] = [];
+const contact = $('#contact');
+const fab = $('.wa-fab');
+[hero, tickerSec, manifesto, services, work, steps, contactBig, contact].forEach((el) => visIO.observe(el));
 
 let vh = innerHeight, vw = innerWidth, maxX = 0, pinned = false;
 function measure() {
@@ -269,28 +297,26 @@ addEventListener('pointermove', (e) => {
 
 let lastY = scrollY, tickerX = 0, velocity = 0, lastLit = -1;
 const t0 = performance.now();
+const drawState = new WeakMap<HTMLElement, string>();
 
-function frame(now) {
-  lenis && lenis.raf(now);
+function frame(now: number) {
+  lenis?.raf(now);
   const y = scrollY;
   const dy = y - lastY;
   lastY = y;
   velocity += (dy - velocity) * 0.1;
 
-  // page progress + nav
   const docH = document.documentElement.scrollHeight - vh;
-  progress.style.setProperty('--p', docH > 0 ? y / docH : 0);
+  progress.style.setProperty('--p', String(docH > 0 ? y / docH : 0));
   nav.classList.toggle('is-scrolled', y > 40);
-  nav.classList.toggle('is-hidden', y > vh && velocity > 2 && menu.hidden);
+  nav.classList.toggle('is-hidden', y > vh && velocity > 2 && menu.hidden === true);
 
-  // hero: lens tracks cursor, scroll pulls content up and zooms lens
   if (visible.has(hero)) {
     const hp = clamp(y / vh);
     irisX += (mouseX * 70 - irisX) * 0.08;
     irisY += (mouseY * 70 - irisY) * 0.08;
     if (!reduce) {
       iris.setAttribute('transform', `translate(${irisX.toFixed(2)} ${irisY.toFixed(2)})`);
-      // content exits quickly and cleanly; the lens keeps drifting behind it
       const e = hp * hp;
       heroContent.style.transform = `translate3d(0, ${hp * -14}vh, 0)`;
       heroContent.style.opacity = clamp(1 - hp * 1.9).toFixed(3);
@@ -299,19 +325,17 @@ function frame(now) {
     const t = (now - t0) / 1000;
     const f = Math.floor((t * 25) % 25);
     const s = Math.floor(t) % 60, m = Math.floor(t / 60) % 60;
-    timecode.textContent = `00:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(f).padStart(2, '0')}`;
+    timecode.textContent = `00:${pad(m)}:${pad(s)}:${pad(f)}`;
     coords.textContent = `X ${String(Math.round((mouseX + 0.5) * 999)).padStart(3, '0')} · Y ${String(Math.round((mouseY + 0.5) * 999)).padStart(3, '0')}`;
   }
 
-  // ticker: constant drift, boosted by scroll velocity
   if (!reduce && visible.has(tickerSec)) {
-    const rowW = ticker.firstElementChild.offsetWidth;
+    const rowW = (ticker.firstElementChild as HTMLElement).offsetWidth;
     tickerX -= 0.6 + Math.abs(velocity) * 0.25;
     if (-tickerX >= rowW) tickerX += rowW;
     ticker.style.transform = `translate3d(${tickerX}px,0,0)`;
   }
 
-  // manifesto words
   if (!reduce && visible.has(manifesto)) {
     const r = manifesto.getBoundingClientRect();
     const mp = clamp((-r.top + vh * 0.35) / (r.height - vh * 0.6));
@@ -323,72 +347,73 @@ function frame(now) {
     }
   }
 
-  // service cards: earlier cards recede as next ones stack
   if (!reduce && visible.has(services)) {
     for (const c of cards) {
-      const t = c.getBoundingClientRect().top;
-      const d = clamp((vh * 0.95 - t) / (vh * 0.6)).toFixed(3);
-      if (c._d !== d) c.style.setProperty('--draw', (c._d = d));
+      const d = clamp((vh * 0.95 - c.getBoundingClientRect().top) / (vh * 0.6)).toFixed(3);
+      if (drawState.get(c) !== d) {
+        drawState.set(c, d);
+        c.style.setProperty('--draw', d);
+      }
     }
     for (let i = 0; i < cards.length - 1; i++) {
       const next = cards[i + 1].getBoundingClientRect().top;
       const k = clamp(1 - (next - vh * 0.12) / (vh * 0.75));
-      const inner = cards[i].firstElementChild;
+      const inner = cards[i].firstElementChild as HTMLElement;
       inner.style.setProperty('--s', (1 - k * 0.06).toFixed(4));
       inner.style.setProperty('--dim', (k * 0.45).toFixed(3));
     }
   }
 
-  // work horizontal scroll
   if (pinned && visible.has(work)) {
     const r = work.getBoundingClientRect();
     const wp = clamp(-r.top / (r.height - vh));
     const x = -wp * maxX;
     track.style.transform = `translate3d(${x}px,0,0)`;
-    // depth of field: the card nearest the focal point is sharp, the rest recede
     const focal = vw * 0.5;
     projectEls.forEach((el, i) => {
-      const c = projCenters[i] + x;
-      const k = clamp(Math.abs(c - focal) / (vw * 0.55));
+      const k = clamp(Math.abs(projCenters[i] + x - focal) / (vw * 0.55));
       el.style.setProperty('--fs', (1 - k * 0.08).toFixed(3));
       el.style.setProperty('--fo', (1 - k * 0.55).toFixed(3));
     });
-    workBar.style.setProperty('--wp', wp);
-    workIdx.textContent = String(Math.min(projects.length, 1 + Math.floor(wp * projects.length))).padStart(2, '0');
+    workBar.style.setProperty('--wp', String(wp));
+    workIdx.textContent = pad(Math.min(total, 1 + Math.floor(wp * total)));
   }
 
-  // process line
   if (visible.has(steps)) {
     const r = steps.getBoundingClientRect();
     const sp = clamp((vh * 0.75 - r.top) / (r.height + vh * 0.2));
-    steps.style.setProperty('--sp', reduce ? 1 : sp.toFixed(3));
+    steps.style.setProperty('--sp', reduce ? '1' : sp.toFixed(3));
     stepEls.forEach((s, i) => s.classList.toggle('on', sp >= i / stepEls.length + 0.02 || reduce));
   }
 
-  // contact headline drift
   if (!reduce && visible.has(contactBig)) {
     const r = contactBig.getBoundingClientRect();
     contactBig.style.setProperty('--cx', `${clamp(r.top / vh, 0, 1) * 6}vw`);
   }
 
+  // the contact section has its own WhatsApp button
+  fab.classList.toggle('is-away', visible.has(contact));
+
   requestAnimationFrame(frame);
 }
 
-// mobile: native swipe carousel tracks index
-track.addEventListener('scroll', () => {
-  if (pinned) return;
-  const max = track.scrollWidth - track.clientWidth;
-  const wp = max > 0 ? track.scrollLeft / max : 0;
-  workBar.style.setProperty('--wp', wp);
-  workIdx.textContent = String(Math.min(projects.length, 1 + Math.round(wp * (projects.length - 1)))).padStart(2, '0');
-}, { passive: true });
+track.addEventListener(
+  'scroll',
+  () => {
+    if (pinned) return;
+    const max = track.scrollWidth - track.clientWidth;
+    const wp = max > 0 ? track.scrollLeft / max : 0;
+    workBar.style.setProperty('--wp', String(wp));
+    workIdx.textContent = pad(Math.min(total, 1 + Math.round(wp * (total - 1))));
+  },
+  { passive: true }
+);
 
 addEventListener('resize', measure);
 desktop.addEventListener('change', measure);
 
-const start = () => {
+document.fonts.ready.then(() => {
   measure();
   requestAnimationFrame(() => document.documentElement.classList.remove('is-loading'));
   requestAnimationFrame(frame);
-};
-document.fonts.ready.then(start);
+});

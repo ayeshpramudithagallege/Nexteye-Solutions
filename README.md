@@ -1,24 +1,55 @@
-# Nexteye Solutions website
+# NextEye Solutions website
 
-Single-page marketing site built with [Vite](https://vite.dev), vanilla JS and CSS (no UI framework).
+Single-page site built with [Vite](https://vite.dev) and TypeScript (no framework, no backend).
 
 ```bash
 npm install
-npm run dev      # local dev server
-npm run build    # production build into dist/
-npm run preview  # serve the production build
+npm run dev              # local dev server
+npm run build            # type-check + production build into dist/
+npm run preview          # serve the production build
+npm run optimize-images  # resize photos for the portfolio (see below)
 ```
 
-## Structure
-- `index.html`: all page content and copy
-- `src/style.css`: design system and section styles
-- `src/main.js`: scroll engine (one rAF loop, gated by IntersectionObserver), hero lens, aperture, stacking cards, horizontal gallery
-- `src/projects.js`: project cards (sample data, replace with real case studies)
-- `src/fonts.css`: self-hosted Latin subsets of Unbounded, Manrope and JetBrains Mono
-- `public/`: logos (transparent variants for dark and light backgrounds) and favicon
+## Where content lives
 
-## Placeholders to replace before launch
-- Contact phone, email and hours (`#contact` in `index.html`)
-- Stats in the "Who we are" section (`data-count` values)
-- Project titles, numbers and descriptions in `src/projects.js`
-- The enquiry form only validates on the client: connect it to an email service or backend
+Everything on the page is generated from typed data files. Edit these, not the HTML:
+
+| File | What it controls |
+| --- | --- |
+| `src/data/site.ts` | Business name, email, phone/WhatsApp, location, taglines, social links, About text, process steps |
+| `src/data/services.ts` | The services list (cards, ticker, portfolio tabs, form options). Service 6 is `enabled: false` until its details are confirmed |
+| `src/data/portfolio.ts` | Grand openings, photo shoots, client projects (videos), graphic design |
+| `src/data/types.ts` | The shape of each entry (`npm run build` fails on a typo) |
+
+Empty lists show a neutral "being added" message, so no placeholder work is ever displayed.
+
+### Adding videos
+
+Paste the public URL into a client's or event's `videos` array, with the orientation:
+
+```ts
+videos: [
+  { url: 'https://www.facebook.com/reel/1234567890', orientation: 'vertical', title: 'Opening day' },
+  { url: 'https://www.youtube.com/watch?v=abc123', orientation: 'horizontal' },
+]
+```
+
+Supported: Facebook reels/videos, TikTok, YouTube (incl. Shorts), Instagram reels, and `.mp4` files in `public/`.
+Players load only when the visitor presses play. Links that cannot be embedded (e.g. `fb.watch/…` short links)
+show a "Watch on Facebook" button instead. Every video also shows a link to the original post.
+
+### Adding photos
+
+1. Put the original photos in `media/<folder>/`, e.g. `media/chill-cafe/IMG_0412.jpg` (`media/` is not committed).
+2. Run `npm run optimize-images`. It writes web-sized `.webp` files and thumbnails to `public/portfolio/<folder>/`
+   and prints ready-to-paste entries with the correct width and height.
+3. Paste them into the entry's `images` (or `cover`) in `src/data/portfolio.ts` and replace each `alt` with a short description.
+
+### Sharing a project
+
+Each client or event can be linked directly: `https://<your-site>/#view/<id>`, e.g. `#view/chill-cafe`.
+
+## Still to confirm
+- Official Facebook, Instagram and LinkedIn profile URLs (`socials` in `src/data/site.ts`; empty links are hidden)
+- Name and details of service 6 (`src/data/services.ts`)
+- Process steps in `src/data/site.ts` are generic: adjust them to how you actually work
