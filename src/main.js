@@ -1,3 +1,5 @@
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import './fonts.css';
 import './style.css';
 import { projects } from './projects.js';
@@ -46,7 +48,7 @@ const track = $('[data-track]');
 track.innerHTML = projects
   .map(
     (p, i) => `
-  <article class="project" style="--bg:${p.bg}">
+  <article class="project" style="--bg:${p.bg};--pi:${i}">
     <div class="project__media">
       ${p.art}
       <span class="project__tag">${p.tag}</span>
@@ -75,7 +77,7 @@ const words = (() => {
 })();
 
 /* ---------------- Reveal on view ---------------- */
-$$('.section-head > *, .step, .contact__grid > *, .manifesto__foot > div').forEach((el, i) => {
+$$('.section-head > .label, .step, .contact__grid > *, .manifesto__foot > div').forEach((el, i) => {
   el.classList.add('reveal');
   el.style.setProperty('--d', `${(i % 4) * 0.08}s`);
 });
@@ -111,6 +113,7 @@ const setMenu = (open) => {
   burger.setAttribute('aria-expanded', open);
   menu.hidden = !open;
   document.body.style.overflow = open ? 'hidden' : '';
+  lenis && (open ? lenis.stop() : lenis.start());
 };
 burger.addEventListener('click', () => setMenu(menu.hidden));
 $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
@@ -147,6 +150,78 @@ $('[data-form]').addEventListener('submit', (e) => {
   if (ok) f.reset();
 });
 
+/* ---------------- Motion layer ---------------- */
+// smooth, weighted scrolling (native scrolling kept on touch and for reduced motion)
+const lenis = reduce ? null : new Lenis({ lerp: 0.1, wheelMultiplier: 0.9, anchors: { offset: 0 } });
+
+// split headings into masked words, keeping <em>, <span> and <br>
+function splitWords(el) {
+  let i = 0;
+  const walk = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) return frag.append(' ');
+          const w = document.createElement('span');
+          w.className = 'wm';
+          w.innerHTML = `<span style="--wi:${i++}">${part}</span>`;
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR' && n.tagName !== 'svg') walk(n);
+    });
+  };
+  walk(el);
+  el.classList.add('split');
+}
+const splitIO = new IntersectionObserver(
+  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), splitIO.unobserve(e.target))),
+  { rootMargin: '0px 0px -12% 0px' }
+);
+$$('.section-head h2, .work__head h2, .contact h2, .card h3, .step h3').forEach((h) => {
+  splitWords(h);
+  splitIO.observe(h);
+});
+
+// service cards: line art draws in, copy follows
+$$('.card__art').forEach((art) => {
+  let k = 0;
+  art.querySelectorAll('path, rect, circle, line').forEach((sh) => {
+    if (sh.getAttribute('stroke-dasharray')) return;
+    sh.setAttribute('pathLength', '1');
+    sh.style.setProperty('--k', k++);
+  });
+});
+const cardIO = new IntersectionObserver(
+  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), cardIO.unobserve(e.target))),
+  { threshold: 0.3 }
+);
+$$('.card').forEach((c) => cardIO.observe(c));
+
+// project cards open like a shutter when the gallery arrives
+const workIO = new IntersectionObserver(
+  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), workIO.unobserve(e.target))),
+  { threshold: 0.25 }
+);
+workIO.observe($('[data-hscroll]'));
+
+// magnetic buttons (mouse only)
+if (!reduce && matchMedia('(pointer: fine)').matches) {
+  $$('.btn').forEach((b) => {
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', `${((e.clientX - r.left) / r.width - 0.5) * 12}px`);
+      b.style.setProperty('--my', `${((e.clientY - r.top) / r.height - 0.5) * 10}px`);
+    });
+    b.addEventListener('pointerleave', () => {
+      b.style.setProperty('--mx', '0px');
+      b.style.setProperty('--my', '0px');
+    });
+  });
+}
+
 /* ---------------- Scroll engine ---------------- */
 const progress = $('.progress');
 const hero = $('.hero');
@@ -174,7 +249,7 @@ let vh = innerHeight, vw = innerWidth, maxX = 0, pinned = false;
 function measure() {
   vh = innerHeight;
   vw = innerWidth;
-  pinned = desktop.matches && !reduce;
+  pinned = desktop.matches && innerHeight >= 600 && !reduce;
   work.classList.toggle('is-native', !pinned);
   if (pinned) {
     track.style.transform = '';
@@ -196,6 +271,7 @@ let lastY = scrollY, tickerX = 0, velocity = 0, lastLit = -1;
 const t0 = performance.now();
 
 function frame(now) {
+  lenis && lenis.raf(now);
   const y = scrollY;
   const dy = y - lastY;
   lastY = y;
@@ -214,9 +290,11 @@ function frame(now) {
     irisY += (mouseY * 70 - irisY) * 0.08;
     if (!reduce) {
       iris.setAttribute('transform', `translate(${irisX.toFixed(2)} ${irisY.toFixed(2)})`);
-      heroContent.style.transform = `translate3d(0, ${hp * -18}vh, 0)`;
-      heroContent.style.opacity = 1 - hp * 1.3;
-      eye.style.transform = `scale(${1 + hp * 0.5}) rotate(${hp * 25}deg)`;
+      // content exits quickly and cleanly; the lens keeps drifting behind it
+      const e = hp * hp;
+      heroContent.style.transform = `translate3d(0, ${hp * -14}vh, 0)`;
+      heroContent.style.opacity = clamp(1 - hp * 1.9).toFixed(3);
+      eye.style.transform = `translate3d(${hp * -12}vw, ${hp * 8}vh, 0) scale(${1 + e * 0.4}) rotate(${hp * 18}deg)`;
     }
     const t = (now - t0) / 1000;
     const f = Math.floor((t * 25) % 25);
@@ -247,12 +325,17 @@ function frame(now) {
 
   // service cards: earlier cards recede as next ones stack
   if (!reduce && visible.has(services)) {
+    for (const c of cards) {
+      const t = c.getBoundingClientRect().top;
+      const d = clamp((vh * 0.95 - t) / (vh * 0.6)).toFixed(3);
+      if (c._d !== d) c.style.setProperty('--draw', (c._d = d));
+    }
     for (let i = 0; i < cards.length - 1; i++) {
       const next = cards[i + 1].getBoundingClientRect().top;
       const k = clamp(1 - (next - vh * 0.12) / (vh * 0.75));
       const inner = cards[i].firstElementChild;
       inner.style.setProperty('--s', (1 - k * 0.06).toFixed(4));
-      inner.style.setProperty('--b', (1 - k * 0.45).toFixed(3));
+      inner.style.setProperty('--dim', (k * 0.45).toFixed(3));
     }
   }
 
