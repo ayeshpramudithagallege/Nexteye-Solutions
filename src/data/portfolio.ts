@@ -15,18 +15,60 @@ import type { Client, DesignCategoryId, DesignItem, EventItem, PhotoCategoryId }
 /* 1. Grand Opening Coverage: one entry per event                    */
 /* ---------------------------------------------------------------- */
 export const grandOpenings: EventItem[] = [
-  // Example: copy, uncomment and fill in.
-  // {
-  //   id: 'example-shop-opening',
-  //   name: 'Example Shop Grand Opening',
-  //   date: 'March 2025',
-  //   description: 'Opening day coverage.',
-  //   cover: { src: '/portfolio/example-shop/cover.webp', alt: 'Ribbon cutting at Example Shop', width: 1600, height: 1067 },
-  //   images: [
-  //     { src: '/portfolio/example-shop/01.webp', thumb: '/portfolio/example-shop/01-thumb.webp', alt: '…', width: 1600, height: 1067 },
-  //   ],
-  //   videos: [{ url: 'https://www.facebook.com/reel/1234567890', orientation: 'vertical', title: 'Opening day reel' }],
-  // },
+  // Newest first. Photos: add cover and images once they are optimised (see README).
+  {
+    id: 'best-buy-matara',
+    name: "Best Buy Matara Branch",
+    date: '18 December 2026',
+    description:
+      "Grand opening event coverage with professional photography and promotional videos. NextEye Solutions also handles digital marketing for Best Buy's Galle Branch.",
+    images: [],
+    videos: [{ url: 'https://www.facebook.com/share/r/1AMS8t96zC/', orientation: 'vertical' }],
+  },
+  {
+    id: 'kalathea-hikkaduwa-teaser',
+    name: "Kalathea Hikkaduwa",
+    date: '5 October 2026',
+    description:
+      "Created a pre-opening promotional teaser for Kalathea Villa, offering audiences an exclusive first look at the property ahead of its grand opening. Through engaging visual storytelling, the video built anticipation and introduced the villa's unique experience, encouraging viewers to stay tuned for the full villa tour.",
+    images: [],
+    videos: [{ url: 'https://www.facebook.com/share/r/19p9166cjA/', orientation: 'vertical' }],
+  },
+  {
+    id: 'lumen-opticals',
+    name: "Lumen Opticals",
+    date: '10 September 2026',
+    description:
+      "Professional grand opening event coverage and digital content creation for Lumen Opticals, capturing the special moments, celebrations and launch highlights through engaging event videography and promotional content by NextEye Solutions.",
+    images: [],
+    videos: [{ url: 'https://www.facebook.com/share/v/1M7fP8NGa8/', orientation: 'vertical' }],
+  },
+  {
+    id: 'sellx-computer',
+    name: "Sellx Computer",
+    date: '22 August 2026',
+    description:
+      "NextEye Solutions served as the Official Digital Marketing Partner for the launch of the ASUS Exclusive Center by Sell-X Computers at Galle City Center. Our team managed the pre-launch digital marketing strategy, promotional campaigns and complete grand opening event coverage, capturing the key moments of this exciting milestone.",
+    images: [],
+    videos: [{ url: 'https://www.facebook.com/share/r/19jc8jT876/', orientation: 'vertical' }],
+  },
+  {
+    id: 'royal-car-wash',
+    name: "Royal Car Wash",
+    date: '20 July 2026',
+    description:
+      "Capturing the grand opening of Royal Car Wash & Workshop through professional event videography and promotional content, showcasing the launch, celebrations and the brand's new vehicle care facility. A special project by NextEye Solutions, bringing this business milestone to life through engaging visual storytelling.",
+    images: [],
+    videos: [{ url: 'https://www.facebook.com/share/v/1AXqgxECDj/', orientation: 'vertical' }],
+  },
+  {
+    id: '2k-cut-salon',
+    name: "2K Cut Salon",
+    description:
+      "Professional grand opening event coverage and digital content creation for 2K Cut Salon, capturing the launch celebrations and introducing its new men’s grooming experience in Kaluwella, Galle. Event coverage and promotional content by NextEye Solutions.",
+    images: [],
+    videos: [{ url: 'https://www.facebook.com/share/v/19F5CG2PNM/', orientation: 'vertical' }],
+  },
 ];
 
 /* ---------------------------------------------------------------- */
@@ -66,7 +108,7 @@ export const clients: Client[] = [
   { id: 'ravi-auto-hub', name: 'Ravi Auto Hub', category: 'vehicle', videos: [] },
   { id: 'vijayamuni-motors', name: 'Vijayamuni Motors', category: 'vehicle', videos: [] },
 
-  // 6. Additional service: add clients with category: 'additional' once the service is confirmed.
+  // 6. Website Design & Development: add website projects with category: 'web'.
 
   // 7. Short Videos & Creative Productions
   { id: 'sellx', name: 'SellX', category: 'short-videos', videos: [] },

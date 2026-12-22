@@ -14,6 +14,12 @@ export const business = {
   /** International format for tel: and WhatsApp links (Sri Lanka +94, leading 0 dropped). */
   phoneIntl: '+94762066866',
   whatsapp: '94762066866',
+  /** Shown in the contact section. Leave empty to hide. */
+  address: 'Hikkaduwa, Galle',
+  hours: '8.00 am – 6.00 pm',
+  /** Google Maps link for the address. TODO (owner): add when ready. */
+  mapsUrl: '',
+  owner: { name: 'Nimesh Gallge', role: 'CEO' },
   tagline: 'Build Your Brand. Reach the Next Level.',
   altTagline: 'The Future of Next-Gen Digital Marketing.',
 } as const;
@@ -22,20 +28,20 @@ export const whatsappLink = (text?: string) =>
   `https://wa.me/${business.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
 /**
- * Social profiles. Links with an empty url are hidden automatically.
- * TODO (owner): add the official Facebook, Instagram and LinkedIn profile URLs.
+ * Social profiles, confirmed by the owner. Links with an empty url are hidden automatically.
  */
 export const socials: SocialLink[] = [
   { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@nexteye.solutions' },
-  { id: 'facebook', label: 'Facebook', url: '' },
-  { id: 'instagram', label: 'Instagram', url: '' },
-  { id: 'linkedin', label: 'LinkedIn', url: '' },
+  { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61580672468627' },
+  { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/nexteyesolutions' },
+  { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@nexteye-h9d' },
+  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/company/113523931' },
 ];
 
 /** Homepage copy. Kept to statements drawn from the business information above. */
 export const copy = {
   heroLede:
-    'Grand opening coverage, event photography, promotional and vehicle videos, short-form content and graphic design, from Galle and Hikkaduwa since 2020.',
+    'Grand opening coverage, event photography, promotional and vehicle videos, short-form content, graphic design and websites, from Galle and Hikkaduwa since 2020.',
   aboutText:
     'NextEye Solutions is a digital marketing studio based in Galle and Hikkaduwa, Sri Lanka. Since 2020 we have been filming grand openings, photographing events and producing videos and designs for restaurants, villas, shops and vehicle dealers, so local brands can reach the next level.',
   /** Words in aboutText to highlight in red (matched case-insensitively, punctuation ignored). */

@@ -28,7 +28,8 @@ export const services: Service[] = [
     enabled: true,
     name: 'Restaurant & Hospitality Promotions',
     short: 'Hospitality Promos',
-    description: 'Promotional videos for cafés, restaurants and villas.',
+    description: 
+      'Professional architectural photography and cinematic promotional videos for cafés, restaurants, hotels and villas, showcasing every space, detail and experience to attract more customers.',
     art: 'cup',
     portfolio: 'clients',
     clientCategory: 'hospitality',
@@ -38,7 +39,8 @@ export const services: Service[] = [
     enabled: true,
     name: 'Video Production',
     short: 'Video Production',
-    description: 'Promotional video production for brands and businesses.',
+    description: 
+      'Creative and high-quality promotional video production for brands and businesses, bringing your products, services and brand story to life through engaging visual storytelling.',
     art: 'clapper',
     portfolio: 'clients',
     clientCategory: 'video-production',
@@ -48,25 +50,23 @@ export const services: Service[] = [
     enabled: true,
     name: 'Vehicle Video Shoots',
     short: 'Vehicle Shoots',
-    description: 'Video shoots for vehicle sellers and auto businesses.',
+    description: 
+      'Professional cinematic vehicle photography and video shoots for vehicle sellers, dealerships and automotive businesses, showcasing every vehicle with stunning visuals that attract potential buyers.',
     art: 'car',
     portfolio: 'clients',
     clientCategory: 'vehicle',
   },
   {
-    /**
-     * TODO (owner): service name and details still to be confirmed.
-     * Fill in name, short and description, then set enabled: true.
-     * Clients for it go in portfolio.ts with category: 'additional'.
-     */
-    id: 'additional',
-    enabled: false,
-    name: '',
-    short: '',
-    description: '',
-    art: 'star',
+    id: 'web-development',
+    enabled: true,
+    name: 'Website Design & Development',
+    short: 'Web Development',
+    description:
+      'Designing and developing modern, responsive, and high-performance websites that strengthen your brand and grow your business online.',
+    art: 'browser',
     portfolio: 'clients',
-    clientCategory: 'additional',
+    /** Website projects go in portfolio.ts with category: 'web'. */
+    clientCategory: 'web',
   },
   {
     id: 'short-videos',

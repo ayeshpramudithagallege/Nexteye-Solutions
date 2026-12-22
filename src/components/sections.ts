@@ -212,6 +212,7 @@ const socialIcon: Record<string, string> = {
   tiktok: '<path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.6V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.3-1.5z"/>',
   facebook: '<path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2.2A21 21 0 0 0 14.6 2C12.2 2 10.6 3.5 10.6 6.1V8H8v3.2h2.6V22H14V11.2h2.6L17 8z"/>',
   instagram: '<path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17 6a1.1 1.1 0 1 0 0 2.2A1.1 1.1 0 0 0 17 6zM12 2c-2.7 0-3 0-4.1.1C4 2.3 2.3 4 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.9 1.9 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.9-.2 5.6-1.9 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1C21.7 4 20 2.3 16.1 2.1 15 2 14.7 2 12 2z"/>',
+  youtube: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/>',
   linkedin: '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/>',
 };
 
@@ -225,7 +226,9 @@ export function renderContact() {
     <div><dt>WhatsApp</dt><dd><a href="${whatsappLink()}" target="_blank" rel="noopener">${esc(business.phoneDisplay)}</a></dd></div>
     <div><dt>Call</dt><dd><a href="tel:${business.phoneIntl}">${esc(business.phoneDisplay)}</a></dd></div>
     <div><dt>Email</dt><dd><a href="mailto:${business.email}">${esc(business.email)}</a></dd></div>
-    <div><dt>Based in</dt><dd>${esc(business.location)}</dd></div>
+    <div><dt>Based in</dt><dd>${business.mapsUrl ? `<a href="${esc(business.mapsUrl)}" target="_blank" rel="noopener">${esc(business.address || business.location)}</a>` : esc(business.address || business.location)}</dd></div>
+    ${business.hours ? `<div><dt>Open</dt><dd>${esc(business.hours)}</dd></div>` : ''}
+    ${business.owner.name ? `<div><dt>${esc(business.owner.role)}</dt><dd>${esc(business.owner.name)}</dd></div>` : ''}
     ${live.length ? `<div><dt>Follow</dt><dd class="socials">${socialLinks}</dd></div>` : ''}`;
 
   $('[data-chips]').innerHTML = activeServices

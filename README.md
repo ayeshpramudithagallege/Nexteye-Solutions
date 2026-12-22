@@ -50,6 +50,9 @@ show a "Watch on Facebook" button instead. Every video also shows a link to the 
 Each client or event can be linked directly: `https://<your-site>/#view/<id>`, e.g. `#view/chill-cafe`.
 
 ## Still to confirm
-- Official Facebook, Instagram and LinkedIn profile URLs (`socials` in `src/data/site.ts`; empty links are hidden)
-- Name and details of service 6 (`src/data/services.ts`)
+- Google Maps link (`business.mapsUrl` in `src/data/site.ts`)
+- Facebook share links (`facebook.com/share/…`) open on Facebook instead of playing on the site. Replace them with the full
+  reel or video address (`facebook.com/reel/…` or `facebook.com/<page>/videos/…`) to play them in place.
+- Photos for the grand openings, photo shoots, client projects and graphic design
+- Video links for the 13 clients in `src/data/portfolio.ts`
 - Process steps in `src/data/site.ts` are generic: adjust them to how you actually work
