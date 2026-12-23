@@ -37,6 +37,8 @@ export function findView(id: string): ViewContent | null {
       description: e.description,
       videos: e.videos,
       images: e.images,
+      cover: e.cover,
+      photosUrl: e.photosUrl,
       emptyLabel: `Photos from ${e.name}`,
     };
   return null;

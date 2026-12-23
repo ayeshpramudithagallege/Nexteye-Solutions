@@ -47,7 +47,7 @@ export function clientCard(c: Client, i: number, variant: 'feature' | 'grid' = '
 
 /** Event card: grand openings and photo shoots. */
 export function eventCard(e: EventItem, i: number, kicker: string) {
-  const summary = mediaSummary(e.images.length, e.videos.length);
+  const summary = mediaSummary(e.images.length, e.videos.length) || (e.photosUrl ? 'Photos on Facebook' : '');
   return `<button type="button" class="project project--grid project--event" style="--pi:${i}" data-view="${esc(e.id)}"${e.category ? ` data-cat="${e.category}"` : ''}>
     <span class="project__media">
       ${e.cover ? img(e.cover, { thumb: true }) : e.images[0] ? img(e.images[0], { thumb: true }) : monogram(e.name)}

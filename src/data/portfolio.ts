@@ -48,6 +48,7 @@ export const grandOpenings: EventItem[] = [
     cover: { src: '/portfolio/lumen-opticals/reel-cover.webp', thumb: '/portfolio/lumen-opticals/reel-cover-thumb.webp', alt: 'Lumen Opticals grand opening', width: 720, height: 1280 },
     images: [],
     videos: [{ url: 'https://www.facebook.com/reel/1116791554251891', orientation: 'vertical', embeddable: false, poster: '/portfolio/lumen-opticals/reel-cover-thumb.webp' }],
+    photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid012DmxNKnnBskMB4x8Kn8fGn8xMrVuN1ovTEqubHShzUUFy3p77QitxhjMXG69uG4l&id=61585415642580',
   },
   {
     id: 'sellx-computer',
@@ -80,6 +81,7 @@ export const grandOpenings: EventItem[] = [
     cover: { src: '/portfolio/2k-cut-salon/reel-cover.webp', thumb: '/portfolio/2k-cut-salon/reel-cover-thumb.webp', alt: '2K Cut Salon grand opening', width: 720, height: 1280 },
     images: [],
     videos: [{ url: 'https://www.facebook.com/reel/2096008225237672', orientation: 'vertical', poster: '/portfolio/2k-cut-salon/reel-cover-thumb.webp' }],
+    photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid02bqWo7EqP4eaHt974Hg7k3rYEnppqjHyyJyaEZEtC9aEPsoiDKsYffFwrLRpJeK9Yl&id=61585415642580',
   },
 ];
 
@@ -96,7 +98,51 @@ export const photoCategories: { id: PhotoCategoryId; label: string }[] = [
 
 /** One entry per shoot. `category` decides which filter it appears under. */
 export const photoEvents: EventItem[] = [
-  // { id: 'example-birthday', name: '…', category: 'birthday', cover: { … }, images: [ … ], videos: [] },
+  // Photos for these are on Facebook (photosUrl). Add images: [...] to show a gallery on the site as well.
+  {
+    id: 'malshi-chandika',
+    name: "Malshi & Chandika",
+    category: 'other',
+    description:
+      "A couple photoshoot in the beautiful surroundings of Galle, capturing Malshi & Chandika's love story.",
+    cover: { src: '/portfolio/malshi-chandika/cover.webp', alt: "Malshi and Chandika during their couple photoshoot in Galle", width: 388, height: 540 },
+    images: [],
+    videos: [],
+    photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid02SmtMfoJ6pexSDd62NAd7Mni9WGTq2LV31DxvB2RvMxZ9fmaGBKtv1XNxVHatDXgSl&id=61585415642580',
+  },
+  {
+    id: 'pawan-gamage-graduation',
+    name: "Pawan Gamage",
+    category: 'graduation',
+    description:
+      "Graduation shoot for Pawan Gamage, graduating from William Angliss Institute Colombo Academy of Hospitality Management at SLIIT, against the backdrop of Shangri-La Colombo.",
+    cover: { src: '/portfolio/pawan-gamage-graduation/cover.webp', alt: "Pawan Gamage in his graduation suit", width: 565, height: 377 },
+    images: [],
+    videos: [],
+    photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid06acGZQfPVKjo9kkbQFa3vRs526uVzwFXeFMJZLxd8ksGBdwEXaeVQ2FXCgVhwGvul&id=61585415642580',
+  },
+  {
+    id: '2k-cut-salon-photo-shoot',
+    name: "2K Cut Salon Grand Opening",
+    category: 'other',
+    description:
+      "Grand opening photo shoot for 2K Cut Salon at its new location on Colombo Road, Kaluwella, Galle.",
+    cover: { src: '/portfolio/2k-cut-salon-photo-shoot/cover.webp', alt: "2K Cut Salon shopfront decorated with balloons for its grand opening", width: 449, height: 395 },
+    images: [],
+    videos: [],
+    photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid02bqWo7EqP4eaHt974Hg7k3rYEnppqjHyyJyaEZEtC9aEPsoiDKsYffFwrLRpJeK9Yl&id=61585415642580',
+  },
+  {
+    id: 'lumen-opticals-photo-shoot',
+    name: "Lumen Opticals Grand Opening",
+    category: 'other',
+    description:
+      "Grand opening photography for Lumen Opticals in Karapitiya.",
+    cover: { src: '/portfolio/lumen-opticals-photo-shoot/cover.webp', alt: "Lumen Opticals shopfront decorated for its grand opening", width: 565, height: 377 },
+    images: [],
+    videos: [],
+    photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid012DmxNKnnBskMB4x8Kn8fGn8xMrVuN1ovTEqubHShzUUFy3p77QitxhjMXG69uG4l&id=61585415642580',
+  },
 ];
 
 /* ---------------------------------------------------------------- */

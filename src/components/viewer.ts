@@ -11,6 +11,9 @@ export interface ViewContent {
   description?: string;
   videos: VideoItem[];
   images: ImageItem[];
+  cover?: ImageItem;
+  /** Facebook post or album with the photos: shown as a link, opens on Facebook. */
+  photosUrl?: string;
   /** e.g. "Videos for Chill Cafe" for the empty state */
   emptyLabel: string;
 }
@@ -43,9 +46,11 @@ export function openView(c: ViewContent) {
   const videoBlock = (list: VideoItem[], cls: string) =>
     list.length ? `<div class="vgrid ${cls}">${list.map((v, i) => videoFigure(v, i)).join('')}</div>` : '';
 
-  const hasMedia = c.videos.length + c.images.length > 0;
-  // A few vertical reels and no photos: lay text and videos side by side so it fits one screen.
-  const split = !c.images.length && !horizontal.length && vertical.length > 0 && vertical.length <= 3;
+  // Photos that live on Facebook: the cover links to the post.
+  const album = c.photosUrl && !c.videos.length && !c.images.length && c.cover;
+  const hasMedia = c.videos.length + c.images.length > 0 || !!c.photosUrl;
+  // A few vertical reels (or one album cover) and no photos: text beside media, fits one screen.
+  const split = !c.images.length && !horizontal.length && ((vertical.length > 0 && vertical.length <= 3) || !!album);
   body.classList.toggle('viewer__body--split', split);
   body.style.setProperty('--n', String(vertical.length));
   body.innerHTML = `
@@ -54,7 +59,14 @@ export function openView(c: ViewContent) {
       <h2 id="viewer-title">${esc(c.title)}</h2>
       ${c.meta ? `<p class="viewer__meta">${esc(c.meta)}</p>` : ''}
       ${c.description ? `<p class="viewer__desc">${esc(c.description)}</p>` : ''}
+      ${c.photosUrl ? `<a class="btn btn--ghost viewer__fb" href="${esc(c.photosUrl)}" target="_blank" rel="noopener">View photos on Facebook <span aria-hidden="true">↗</span></a>` : ''}
     </header>
+    ${
+      album
+        ? `<section class="viewer__sec"><a class="album" href="${esc(c.photosUrl!)}" target="_blank" rel="noopener" aria-label="View ${esc(c.title)} photos on Facebook">
+            ${img(album)}<span class="vid__src">Opens on Facebook</span></a></section>`
+        : ''
+    }
     ${
       c.videos.length
         ? `<section class="viewer__sec"><h3 class="label">${plural(c.videos.length, 'video')}</h3>

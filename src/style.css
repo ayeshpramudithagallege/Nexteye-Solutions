@@ -528,10 +528,18 @@ em { font-style: normal; color: var(--red); }
 .viewer__meta { margin: 0; color: var(--muted-dark); font-family: var(--f-mono); font-size: .8rem; letter-spacing: .08em; }
 .viewer__desc { color: rgba(255, 255, 255, .8); }
 .viewer__sec + .viewer__sec { margin-top: 3rem; }
+.viewer__fb { margin-top: 1.4rem; }
+/* Cover photo that opens the Facebook post with the full set of photos */
+.album { position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--ink); color: #fff; }
+.album img { display: block; width: 100%; height: auto; transition: transform 1s var(--ease-out); }
+.album:hover img { transform: scale(1.04); }
+.album::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .45)); pointer-events: none; }
+.album .vid__src { z-index: 1; }
 /* Text beside the reels, sized to the window so the whole card shows without scrolling. */
 @media (min-width: 901px) {
   .viewer__body--split { --vh: max(15rem, calc(100svh - 17rem)); min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(2rem, 4vw, 4rem); }
   .viewer__body--split .viewer__head { margin-bottom: 0; }
+  .viewer__body--split .album img { width: auto; max-width: min(42vw, 640px); max-height: calc(var(--vh) + 2rem); }
   .viewer__body--split .vgrid--v { grid-template-columns: repeat(var(--n), min(calc(var(--vh) * 9 / 16), 300px)); }
 }
 .viewer__sec > .label { color: var(--muted-dark); margin-bottom: 1.2rem; }

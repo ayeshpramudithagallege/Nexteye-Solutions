@@ -54,6 +54,8 @@ export interface EventItem {
   cover?: ImageItem;
   images: ImageItem[];
   videos: VideoItem[];
+  /** Public Facebook post or album with the full set of photos. Opens on Facebook. */
+  photosUrl?: string;
 }
 
 export type ClientCategoryId = 'hospitality' | 'video-production' | 'vehicle' | 'short-videos' | 'web';
