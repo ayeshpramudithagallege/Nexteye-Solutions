@@ -47,7 +47,7 @@ export const grandOpenings: EventItem[] = [
     /** Cover frame of the Facebook reel. */
     cover: { src: '/portfolio/lumen-opticals/reel-cover.webp', thumb: '/portfolio/lumen-opticals/reel-cover-thumb.webp', alt: 'Lumen Opticals grand opening', width: 720, height: 1280 },
     images: [],
-    videos: [{ url: 'https://www.facebook.com/reel/1116791554251891', orientation: 'vertical', poster: '/portfolio/lumen-opticals/reel-cover-thumb.webp' }],
+    videos: [{ url: 'https://www.facebook.com/reel/1116791554251891', orientation: 'vertical', embeddable: false, poster: '/portfolio/lumen-opticals/reel-cover-thumb.webp' }],
   },
   {
     id: 'sellx-computer',
@@ -69,7 +69,7 @@ export const grandOpenings: EventItem[] = [
     /** Cover frame of the Facebook reel. */
     cover: { src: '/portfolio/royal-car-wash/reel-cover.webp', thumb: '/portfolio/royal-car-wash/reel-cover-thumb.webp', alt: 'Royal Car Wash grand opening', width: 720, height: 1280 },
     images: [],
-    videos: [{ url: 'https://www.facebook.com/reel/1552293019605210', orientation: 'vertical', poster: '/portfolio/royal-car-wash/reel-cover-thumb.webp' }],
+    videos: [{ url: 'https://www.facebook.com/reel/1552293019605210', orientation: 'vertical', embeddable: false, poster: '/portfolio/royal-car-wash/reel-cover-thumb.webp' }],
   },
   {
     id: '2k-cut-salon',

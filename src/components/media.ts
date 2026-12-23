@@ -66,7 +66,8 @@ const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentCol
  * the visitor presses play, which keeps the page fast.
  */
 export function videoFigure(v: VideoItem, index: number): string {
-  const p = parseVideo(v.url);
+  const parsed = parseVideo(v.url);
+  const p = v.embeddable === false ? { ...parsed, embed: null } : parsed;
   const title = v.title || `Video ${index + 1}`;
   const external = p.platform !== 'file';
   const link = external

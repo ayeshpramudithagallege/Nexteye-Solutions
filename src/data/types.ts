@@ -33,6 +33,12 @@ export interface VideoItem {
   orientation: VideoOrientation;
   /** Optional cover image shown before the video loads. */
   poster?: string;
+  /**
+   * Set to false when the platform refuses to play the video on other sites
+   * (Facebook does this for reels with licensed music). The card then opens
+   * the video on the platform instead of showing a broken player.
+   */
+  embeddable?: boolean;
 }
 
 /** A single covered event: a grand opening, a birthday shoot, etc. */

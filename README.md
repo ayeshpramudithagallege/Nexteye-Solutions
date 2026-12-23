@@ -52,6 +52,8 @@ Each client or event can be linked directly: `https://<your-site>/#view/<id>`, e
 ## Still to confirm
 Tip: Facebook share links (`facebook.com/share/…`) can't play on the site. Open the link and copy the full
 address from the browser (`facebook.com/reel/<number>`) before adding it.
+If a Facebook video shows "Unavailable: this video can't be embedded" (common for reels with licensed
+music), add `embeddable: false` to it: the card then opens the video on Facebook instead.
 
 - Google Maps link (`business.mapsUrl` in `src/data/site.ts`)
 - Photos for the grand openings, photo shoots, client projects and graphic design
