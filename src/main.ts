@@ -5,13 +5,11 @@ import './style.css';
 import { designs } from './data/portfolio';
 import { copy } from './data/site';
 import {
-  featuredClients,
   findView,
   initForm,
   initPortfolio,
   renderAbout,
   renderContact,
-  renderFeatured,
   renderPortfolio,
   renderProcess,
   renderServices,
@@ -21,7 +19,6 @@ import { $, $$, clamp, pad } from './components/utils';
 import { openLightbox, openView, setViewerHooks } from './components/viewer';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const desktop = matchMedia('(min-width: 901px)');
 
 document.documentElement.classList.add('is-loading');
 $('[data-year]').textContent = String(new Date().getFullYear());
@@ -31,7 +28,6 @@ $('[data-hero-lede]').textContent = copy.heroLede;
 renderTicker();
 renderAbout();
 renderServices();
-renderFeatured();
 renderPortfolio();
 renderProcess();
 renderContact();
@@ -230,7 +226,7 @@ const cardIO = once('in', { threshold: 0.3 });
 $$('.card').forEach((c) => cardIO.observe(c));
 // threshold 0 + margin: these sections can be many screens tall, so a ratio threshold may never be reached
 const workIO = once('in', { rootMargin: '0px 0px -35% 0px' });
-$$('[data-hscroll], .panels').forEach((el) => workIO.observe(el));
+$$('.panels').forEach((el) => workIO.observe(el));
 
 if (!reduce && matchMedia('(pointer: fine)').matches) {
   $$('.btn').forEach((b) => {
@@ -257,36 +253,19 @@ const timecode = $('[data-timecode]');
 const ticker = $('[data-ticker]');
 const manifesto = $('[data-manifesto]');
 const cards = $$('.card');
-const work = $('[data-hscroll]');
-const track = $('[data-track]');
-const workBar = $('[data-work-bar]');
-const workIdx = $('[data-work-index]');
 const steps = $('[data-steps]');
 const stepEls = $$('.step');
 const contactBig = $('.contact__big');
 const tickerSec = $('.ticker');
 const services = $('.services');
-const projectEls = $$('.project', track);
-const total = featuredClients.length;
-let projCenters: number[] = [];
 const contact = $('#contact');
 const fab = $('.wa-fab');
-[hero, tickerSec, manifesto, services, work, steps, contactBig, contact].forEach((el) => visIO.observe(el));
+[hero, tickerSec, manifesto, services, steps, contactBig, contact].forEach((el) => visIO.observe(el));
 
-let vh = innerHeight, vw = innerWidth, maxX = 0, pinned = false;
+let vh = innerHeight, vw = innerWidth;
 function measure() {
   vh = innerHeight;
   vw = innerWidth;
-  pinned = desktop.matches && innerHeight >= 600 && !reduce;
-  work.classList.toggle('is-native', !pinned);
-  if (pinned) {
-    track.style.transform = '';
-    maxX = Math.max(0, track.scrollWidth - vw);
-    work.style.setProperty('--h', `${vh + maxX}px`);
-    projCenters = projectEls.map((el) => el.offsetLeft + el.offsetWidth / 2);
-  } else {
-    work.style.removeProperty('--h');
-  }
 }
 
 let mouseX = 0, mouseY = 0, irisX = 0, irisY = 0;
@@ -364,21 +343,6 @@ function frame(now: number) {
     }
   }
 
-  if (pinned && visible.has(work)) {
-    const r = work.getBoundingClientRect();
-    const wp = clamp(-r.top / (r.height - vh));
-    const x = -wp * maxX;
-    track.style.transform = `translate3d(${x}px,0,0)`;
-    const focal = vw * 0.5;
-    projectEls.forEach((el, i) => {
-      const k = clamp(Math.abs(projCenters[i] + x - focal) / (vw * 0.55));
-      el.style.setProperty('--fs', (1 - k * 0.08).toFixed(3));
-      el.style.setProperty('--fo', (1 - k * 0.55).toFixed(3));
-    });
-    workBar.style.setProperty('--wp', String(wp));
-    workIdx.textContent = pad(Math.min(total, 1 + Math.floor(wp * total)));
-  }
-
   if (visible.has(steps)) {
     const r = steps.getBoundingClientRect();
     const sp = clamp((vh * 0.75 - r.top) / (r.height + vh * 0.2));
@@ -397,20 +361,7 @@ function frame(now: number) {
   requestAnimationFrame(frame);
 }
 
-track.addEventListener(
-  'scroll',
-  () => {
-    if (pinned) return;
-    const max = track.scrollWidth - track.clientWidth;
-    const wp = max > 0 ? track.scrollLeft / max : 0;
-    workBar.style.setProperty('--wp', String(wp));
-    workIdx.textContent = pad(Math.min(total, 1 + Math.round(wp * (total - 1))));
-  },
-  { passive: true }
-);
-
 addEventListener('resize', measure);
-desktop.addEventListener('change', measure);
 
 document.fonts.ready.then(() => {
   measure();

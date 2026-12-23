@@ -42,10 +42,6 @@ export function findView(id: string): ViewContent | null {
   return null;
 }
 
-/* Clients shown in the featured carousel: those whose service is live. */
-const liveClientCats = new Set(activeServices.map((s) => s.clientCategory).filter(Boolean));
-export const featuredClients = clients.filter((c) => liveClientCats.has(c.category));
-
 export function renderTicker() {
   const row = activeServices.map((s) => `<span>${esc(s.short)}</span><b>${BOLT}</b>`).join('');
   $('[data-ticker]').innerHTML = `<div class="ticker__row">${row}</div><div class="ticker__row" aria-hidden="true">${row}</div>`;
@@ -79,11 +75,6 @@ export function renderServices() {
       </article>`;
     })
     .join('');
-}
-
-export function renderFeatured() {
-  $('[data-track]').innerHTML = featuredClients.map((c, i) => clientCard(c, i, 'feature')).join('');
-  $('[data-work-total]').textContent = pad(featuredClients.length);
 }
 
 function chips(group: string, items: { id: string; label: string; count: number }[], total: number) {
