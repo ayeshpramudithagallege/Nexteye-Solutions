@@ -143,6 +143,28 @@ export const photoEvents: EventItem[] = [
     videos: [],
     photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid012DmxNKnnBskMB4x8Kn8fGn8xMrVuN1ovTEqubHShzUUFy3p77QitxhjMXG69uG4l&id=61585415642580',
   },
+  {
+    id: 'chanka-devmini',
+    name: "Chanka & Devmini's Home Coming",
+    category: 'other',
+    description:
+      "A homecoming photoshoot along the quiet charm of the coastal railway, celebrating Chanka & Devmini's love story.",
+    cover: { src: '/portfolio/chanka-devmini/cover.webp', alt: "Chanka and Devmini in their homecoming outfits at a railway station", width: 377, height: 565 },
+    images: [],
+    videos: [],
+    photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid0iWSsrWm3hya2A7yJQre38dF7VweCxNpcpFSab3H3zxYgxv6wxLgzM7orMweqRcHEl&id=61585415642580',
+  },
+  {
+    id: 'urvashi-first-birthday',
+    name: "Urvashi's 1st Birthday",
+    category: 'birthday',
+    description:
+      "Celebrating Urvashi's 1st birthday, a precious milestone filled with love and joy.",
+    cover: { src: '/portfolio/urvashi-first-birthday/cover.webp', alt: "Urvashi with her parents beside her first birthday cake", width: 565, height: 377 },
+    images: [],
+    videos: [],
+    photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid031brZV7Lx1q9iwUrQkbN8ffq26NybWT3ZAa4VmoqN587ZLkB5dZKYr5zXRwK5K5K7l&id=61585415642580',
+  },
 ];
 
 /* ---------------------------------------------------------------- */
