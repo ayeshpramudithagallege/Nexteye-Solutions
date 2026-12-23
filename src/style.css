@@ -464,6 +464,7 @@ em { font-style: normal; color: var(--red); }
 .project__meta { display: block; }
 .project__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin-top: .45rem; font-size: .9rem; color: var(--muted-dark); }
 .project__count, .project__soon { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+.project__count { color: #fff; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); padding: .4rem .7rem; border-radius: 999px; }
 .project__soon { color: rgba(255, 255, 255, .6); }
 .project:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 18px; }
 
@@ -498,6 +499,8 @@ em { font-style: normal; color: var(--red); }
 .portfolio .project { width: auto; min-width: 0; color: var(--ink); }
 .portfolio .project__meta, .portfolio .project__idx, .portfolio .project__desc { color: var(--muted-light); }
 .project--event .project__media { aspect-ratio: 4 / 3; }
+/* Vertical reel covers: keep faces and signage in frame when cropped to 4:3. */
+.project--event .project__media img { object-position: 50% 15%; }
 .project[hidden], .design[hidden] { display: none; }
 
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.6rem; }

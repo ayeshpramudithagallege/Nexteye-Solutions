@@ -22,8 +22,10 @@ export const grandOpenings: EventItem[] = [
     date: '18 December 2026',
     description:
       "Grand opening event coverage with professional photography and promotional videos. NextEye Solutions also handles digital marketing for Best Buy's Galle Branch.",
+    /** Cover frame of the Facebook reel. */
+    cover: { src: '/portfolio/best-buy-matara/reel-cover.webp', thumb: '/portfolio/best-buy-matara/reel-cover-thumb.webp', alt: 'Best Buy Matara Branch grand opening', width: 720, height: 1280 },
     images: [],
-    videos: [{ url: 'https://www.facebook.com/reel/1930622598091993', orientation: 'vertical' }],
+    videos: [{ url: 'https://www.facebook.com/reel/1930622598091993', orientation: 'vertical', poster: '/portfolio/best-buy-matara/reel-cover-thumb.webp' }],
   },
   {
     id: 'kalathea-hikkaduwa-teaser',
@@ -31,8 +33,10 @@ export const grandOpenings: EventItem[] = [
     date: '5 October 2026',
     description:
       "Created a pre-opening promotional teaser for Kalathea Villa, offering audiences an exclusive first look at the property ahead of its grand opening. Through engaging visual storytelling, the video built anticipation and introduced the villa's unique experience, encouraging viewers to stay tuned for the full villa tour.",
+    /** Cover frame of the Facebook reel. */
+    cover: { src: '/portfolio/kalathea-hikkaduwa-teaser/reel-cover.webp', thumb: '/portfolio/kalathea-hikkaduwa-teaser/reel-cover-thumb.webp', alt: 'Kalathea Hikkaduwa grand opening', width: 720, height: 1280 },
     images: [],
-    videos: [{ url: 'https://www.facebook.com/reel/876527021845239', orientation: 'vertical' }],
+    videos: [{ url: 'https://www.facebook.com/reel/876527021845239', orientation: 'vertical', poster: '/portfolio/kalathea-hikkaduwa-teaser/reel-cover-thumb.webp' }],
   },
   {
     id: 'lumen-opticals',
@@ -40,8 +44,10 @@ export const grandOpenings: EventItem[] = [
     date: '10 September 2026',
     description:
       "Professional grand opening event coverage and digital content creation for Lumen Opticals, capturing the special moments, celebrations and launch highlights through engaging event videography and promotional content by NextEye Solutions.",
+    /** Cover frame of the Facebook reel. */
+    cover: { src: '/portfolio/lumen-opticals/reel-cover.webp', thumb: '/portfolio/lumen-opticals/reel-cover-thumb.webp', alt: 'Lumen Opticals grand opening', width: 720, height: 1280 },
     images: [],
-    videos: [{ url: 'https://www.facebook.com/reel/1116791554251891', orientation: 'vertical' }],
+    videos: [{ url: 'https://www.facebook.com/reel/1116791554251891', orientation: 'vertical', poster: '/portfolio/lumen-opticals/reel-cover-thumb.webp' }],
   },
   {
     id: 'sellx-computer',
@@ -49,8 +55,10 @@ export const grandOpenings: EventItem[] = [
     date: '22 August 2026',
     description:
       "NextEye Solutions served as the Official Digital Marketing Partner for the launch of the ASUS Exclusive Center by Sell-X Computers at Galle City Center. Our team managed the pre-launch digital marketing strategy, promotional campaigns and complete grand opening event coverage, capturing the key moments of this exciting milestone.",
+    /** Cover frame of the Facebook reel. */
+    cover: { src: '/portfolio/sellx-computer/reel-cover.webp', thumb: '/portfolio/sellx-computer/reel-cover-thumb.webp', alt: 'Sellx Computer grand opening', width: 720, height: 1280 },
     images: [],
-    videos: [{ url: 'https://www.facebook.com/reel/1058427193800072', orientation: 'vertical' }],
+    videos: [{ url: 'https://www.facebook.com/reel/1058427193800072', orientation: 'vertical', poster: '/portfolio/sellx-computer/reel-cover-thumb.webp' }],
   },
   {
     id: 'royal-car-wash',
@@ -58,16 +66,20 @@ export const grandOpenings: EventItem[] = [
     date: '20 July 2026',
     description:
       "Capturing the grand opening of Royal Car Wash & Workshop through professional event videography and promotional content, showcasing the launch, celebrations and the brand's new vehicle care facility. A special project by NextEye Solutions, bringing this business milestone to life through engaging visual storytelling.",
+    /** Cover frame of the Facebook reel. */
+    cover: { src: '/portfolio/royal-car-wash/reel-cover.webp', thumb: '/portfolio/royal-car-wash/reel-cover-thumb.webp', alt: 'Royal Car Wash grand opening', width: 720, height: 1280 },
     images: [],
-    videos: [{ url: 'https://www.facebook.com/reel/1552293019605210', orientation: 'vertical' }],
+    videos: [{ url: 'https://www.facebook.com/reel/1552293019605210', orientation: 'vertical', poster: '/portfolio/royal-car-wash/reel-cover-thumb.webp' }],
   },
   {
     id: '2k-cut-salon',
     name: "2K Cut Salon",
     description:
       "Professional grand opening event coverage and digital content creation for 2K Cut Salon, capturing the launch celebrations and introducing its new men’s grooming experience in Kaluwella, Galle. Event coverage and promotional content by NextEye Solutions.",
+    /** Cover frame of the Facebook reel. */
+    cover: { src: '/portfolio/2k-cut-salon/reel-cover.webp', thumb: '/portfolio/2k-cut-salon/reel-cover-thumb.webp', alt: '2K Cut Salon grand opening', width: 720, height: 1280 },
     images: [],
-    videos: [{ url: 'https://www.facebook.com/reel/2096008225237672', orientation: 'vertical' }],
+    videos: [{ url: 'https://www.facebook.com/reel/2096008225237672', orientation: 'vertical', poster: '/portfolio/2k-cut-salon/reel-cover-thumb.webp' }],
   },
 ];
 
