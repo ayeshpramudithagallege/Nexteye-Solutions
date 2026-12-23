@@ -122,6 +122,17 @@ export const photoEvents: EventItem[] = [
     photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid06acGZQfPVKjo9kkbQFa3vRs526uVzwFXeFMJZLxd8ksGBdwEXaeVQ2FXCgVhwGvul&id=61585415642580',
   },
   {
+    id: 'chamodya-24th-birthday',
+    name: "Chamodya's 24th Birthday",
+    category: 'birthday',
+    description:
+      "Chamodya's 24th birthday celebration, a special day filled with happiness, love and unforgettable memories.",
+    cover: { src: '/portfolio/chamodya-24th-birthday/cover.webp', alt: 'Chamodya beside her birthday cake by candlelight', width: 377, height: 565 },
+    images: [],
+    videos: [],
+    photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid0iq82KApWTcL9pjez27Gj5KprmeTAgHEQiwPQHsqDETM2nFjbBoYYHhv5uNJ7Z5Hql&id=61571738772408',
+  },
+  {
     id: '2k-cut-salon-photo-shoot',
     name: "2K Cut Salon Grand Opening",
     category: 'other',
