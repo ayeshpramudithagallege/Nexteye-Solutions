@@ -1,4 +1,5 @@
 import type { VideoItem } from '../data/types';
+import { videoPlayback } from '../data/site';
 import { esc } from './utils';
 
 type Platform = 'facebook' | 'tiktok' | 'youtube' | 'instagram' | 'file' | 'link';
@@ -67,7 +68,8 @@ const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentCol
  */
 export function videoFigure(v: VideoItem, index: number): string {
   const parsed = parseVideo(v.url);
-  const p = v.embeddable === false ? { ...parsed, embed: null } : parsed;
+  const asLink = v.embeddable === false || (parsed.platform === 'facebook' && videoPlayback.facebook === 'link');
+  const p = asLink ? { ...parsed, embed: null } : parsed;
   const title = v.title || `Video ${index + 1}`;
   const external = p.platform !== 'file';
   const link = external

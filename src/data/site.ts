@@ -24,6 +24,14 @@ export const business = {
   altTagline: 'The Future of Next-Gen Digital Marketing.',
 } as const;
 
+/**
+ * How videos play. 'link': the card shows the cover and opens the video on the
+ * platform in a new tab. 'embed': it plays on the website where the platform allows it.
+ */
+export const videoPlayback = {
+  facebook: 'link',
+} as const satisfies Record<string, 'link' | 'embed'>;
+
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${business.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
