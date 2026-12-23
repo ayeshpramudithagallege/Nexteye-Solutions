@@ -44,6 +44,10 @@ export function openView(c: ViewContent) {
     list.length ? `<div class="vgrid ${cls}">${list.map((v, i) => videoFigure(v, i)).join('')}</div>` : '';
 
   const hasMedia = c.videos.length + c.images.length > 0;
+  // A few vertical reels and no photos: lay text and videos side by side so it fits one screen.
+  const split = !c.images.length && !horizontal.length && vertical.length > 0 && vertical.length <= 3;
+  body.classList.toggle('viewer__body--split', split);
+  body.style.setProperty('--n', String(vertical.length));
   body.innerHTML = `
     <header class="viewer__head">
       <p class="label">${esc(c.kicker)}</p>

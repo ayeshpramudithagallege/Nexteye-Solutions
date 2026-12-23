@@ -517,7 +517,8 @@ em { font-style: normal; color: var(--red); }
 .viewer::backdrop { background: rgba(5, 5, 6, .82); backdrop-filter: blur(6px); }
 .viewer[open] .viewer__panel { animation: rise .55s var(--ease-out); }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
-.viewer__panel { position: absolute; inset: clamp(0rem, 3vw, 2rem); margin: 0 auto; max-width: 1200px; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: clamp(0px, 2vw, 24px); overflow-y: auto; overscroll-behavior: contain; }
+.viewer__panel { position: absolute; inset: clamp(0rem, 3vw, 2rem); margin: 0 auto; max-width: 1200px; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: clamp(0px, 2vw, 24px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.viewer__panel::-webkit-scrollbar { display: none; }
 .viewer__body { padding: clamp(1.5rem, 4vw, 3.5rem); padding-top: clamp(3.5rem, 6vw, 4rem); }
 .viewer__close { position: sticky; float: right; top: 1rem; margin: 1rem 1rem 0 0; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-dark); background: rgba(11, 11, 12, .8); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; transition: background-color .3s, transform .4s var(--ease-out); }
 .viewer__close:hover { background: var(--red); transform: rotate(90deg); }
@@ -527,6 +528,12 @@ em { font-style: normal; color: var(--red); }
 .viewer__meta { margin: 0; color: var(--muted-dark); font-family: var(--f-mono); font-size: .8rem; letter-spacing: .08em; }
 .viewer__desc { color: rgba(255, 255, 255, .8); }
 .viewer__sec + .viewer__sec { margin-top: 3rem; }
+/* Text beside the reels, sized to the window so the whole card shows without scrolling. */
+@media (min-width: 901px) {
+  .viewer__body--split { --vh: max(15rem, calc(100svh - 17rem)); min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(2rem, 4vw, 4rem); }
+  .viewer__body--split .viewer__head { margin-bottom: 0; }
+  .viewer__body--split .vgrid--v { grid-template-columns: repeat(var(--n), min(calc(var(--vh) * 9 / 16), 300px)); }
+}
 .viewer__sec > .label { color: var(--muted-dark); margin-bottom: 1.2rem; }
 .viewer .empty { border-color: var(--line-dark); color: var(--muted-dark); }
 .viewer .empty strong { color: #fff; }
