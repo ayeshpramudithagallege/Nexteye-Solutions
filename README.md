@@ -52,7 +52,7 @@ Each client or event can be linked directly: `https://<your-site>/#view/<id>`, e
 ## Still to confirm
 Tip: Facebook share links (`facebook.com/share/…`) can't play on the site. Open the link and copy the full
 address from the browser (`facebook.com/reel/<number>`) before adding it.
-Hospitality videos go in `hospitalityShowcase` in `src/data/portfolio.ts` (Hotels & Villas, Restaurants & Cafés).
+Hospitality videos go in `hospitalityShowcase` and vehicle videos in `vehicleShowcase`, both in `src/data/portfolio.ts`.
 That tab shows no business names. Reels limited to Sri Lanka have no cover frame we can fetch, so they show the
 NextEye logo. Run `npm run grab-covers` on a computer in Sri Lanka to fetch their covers automatically
 (it uses Microsoft Edge or Chrome), then commit and push. For reels only logged-in viewers can see, run

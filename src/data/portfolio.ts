@@ -240,7 +240,45 @@ export const hospitalityShowcase: ShowcaseGroup[] = [
   },
 ];
 /* ---------------------------------------------------------------- */
-/* 4–7. Client projects                                              */
+/* 5. Vehicle shoots                                                  */
+/* ---------------------------------------------------------------- */
+export const vehicleShowcase: ShowcaseGroup[] = [
+  {
+    id: 'vehicle-shoots',
+    label: 'Vehicle Shoots',
+    videos: [
+      { url: 'https://www.facebook.com/reel/3130839120639200', orientation: 'vertical', poster: '/portfolio/vehicle/fb-3130839120639200.webp' },
+      { url: 'https://www.facebook.com/reel/1620837409746869', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1620837409746869.webp' },
+      { url: 'https://www.facebook.com/reel/1010032228118674', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1010032228118674.webp' },
+      { url: 'https://www.facebook.com/reel/1562767711880645', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1562767711880645.webp' },
+      { url: 'https://www.facebook.com/reel/3399695420197531', orientation: 'vertical', poster: '/portfolio/vehicle/fb-3399695420197531.webp' },
+      { url: 'https://www.facebook.com/reel/1998105404228313', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1998105404228313.webp' },
+      { url: 'https://www.facebook.com/reel/1891064634885907', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1891064634885907.webp' },
+      { url: 'https://www.facebook.com/reel/976848128130108', orientation: 'vertical', poster: '/portfolio/vehicle/fb-976848128130108.webp' },
+      { url: 'https://www.facebook.com/reel/1284979053146176', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1284979053146176.webp' },
+      { url: 'https://www.facebook.com/reel/1303649955285117', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1303649955285117.webp' },
+      { url: 'https://www.facebook.com/reel/1239828748227434', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1239828748227434.webp' },
+      { url: 'https://www.facebook.com/reel/2064297054489016', orientation: 'vertical', poster: '/portfolio/vehicle/fb-2064297054489016.webp' },
+      { url: 'https://www.facebook.com/reel/1470893550895297', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1470893550895297.webp' },
+      { url: 'https://www.facebook.com/reel/1952716348737576', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1952716348737576.webp' },
+      { url: 'https://www.facebook.com/reel/2278537869600919', orientation: 'vertical', poster: '/portfolio/vehicle/fb-2278537869600919.webp' },
+      { url: 'https://www.facebook.com/reel/1931657904177828', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1931657904177828.webp' },
+      { url: 'https://www.facebook.com/reel/1430219889128079', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1430219889128079.webp' },
+      { url: 'https://www.facebook.com/reel/1427386422636518', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1427386422636518.webp' },
+      { url: 'https://www.facebook.com/reel/1552288369715245', orientation: 'vertical', poster: '/portfolio/vehicle/fb-1552288369715245.webp' },
+      { url: 'https://www.facebook.com/reel/2371976726965540', orientation: 'vertical', poster: '/portfolio/vehicle/fb-2371976726965540.webp' },
+    ],
+  },
+];
+
+/** Services whose tab shows videos grouped by type (portfolio: 'showcase'), by service id. */
+export const showcases: Record<string, ShowcaseGroup[]> = {
+  hospitality: hospitalityShowcase,
+  vehicle: vehicleShowcase,
+};
+
+/* ---------------------------------------------------------------- */
+/* Client projects                                                    */
 /* ---------------------------------------------------------------- */
 export const clients: Client[] = [
   // 3. Restaurant & Hospitality Promotions
