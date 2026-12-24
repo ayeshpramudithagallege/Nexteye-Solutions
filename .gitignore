@@ -5,3 +5,6 @@ media/
 
 # Loose screenshots in the project root
 /*.png
+
+# Facebook login used by npm run grab-covers -- --login (never commit)
+.fb-profile/
