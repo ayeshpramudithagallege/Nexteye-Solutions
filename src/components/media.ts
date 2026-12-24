@@ -68,7 +68,7 @@ const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentCol
  */
 export function videoFigure(v: VideoItem, index: number): string {
   const parsed = parseVideo(v.url);
-  const asLink = v.embeddable === false || (parsed.platform === 'facebook' && videoPlayback.facebook === 'link');
+  const asLink = v.embeddable === false || videoPlayback[parsed.platform] === 'link';
   const p = asLink ? { ...parsed, embed: null } : parsed;
   const title = v.title || `Video ${index + 1}`;
   const external = p.platform !== 'file';

@@ -87,7 +87,7 @@ export interface DesignItem {
 /** Visual for a service card: one of the line drawings in components/art.ts. */
 export type ArtKey = 'ribbon' | 'camera' | 'cup' | 'clapper' | 'car' | 'star' | 'phone' | 'pen' | 'browser';
 
-export type PortfolioKind = 'events' | 'photo-events' | 'clients' | 'design';
+export type PortfolioKind = 'events' | 'photo-events' | 'clients' | 'design' | 'showcase';
 
 export interface Service {
   id: string;
@@ -102,6 +102,13 @@ export interface Service {
   portfolio: PortfolioKind;
   /** For client-based services: which clients belong here. */
   clientCategory?: ClientCategoryId;
+}
+
+/** A group of videos shown by industry, without naming the businesses. */
+export interface ShowcaseGroup {
+  id: string;
+  label: string;
+  videos: VideoItem[];
 }
 
 export interface SocialLink {

@@ -52,8 +52,10 @@ Each client or event can be linked directly: `https://<your-site>/#view/<id>`, e
 ## Still to confirm
 Tip: Facebook share links (`facebook.com/share/…`) can't play on the site. Open the link and copy the full
 address from the browser (`facebook.com/reel/<number>`) before adding it.
-Facebook videos open on Facebook in a new tab (`videoPlayback.facebook: 'link'` in `src/data/site.ts`).
-Set it to `'embed'` to play them on the site where Facebook allows it.
+Hospitality videos go in `hospitalityShowcase` in `src/data/portfolio.ts` (Hotels & Villas, Restaurants & Cafés).
+That tab shows no business names. Facebook reels must be Public, or visitors can't open them.
+Facebook and TikTok videos open on their site in a new tab (`videoPlayback` in `src/data/site.ts`).
+Set one to `'embed'` to play them on the site where Facebook allows it.
 If a Facebook video shows "Unavailable: this video can't be embedded" (common for reels with licensed
 music), add `embeddable: false` to it: the card then opens the video on Facebook instead.
 

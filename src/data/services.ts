@@ -31,8 +31,8 @@ export const services: Service[] = [
     description: 
       'Professional architectural photography and cinematic promotional videos for cafés, restaurants, hotels and villas, showcasing every space, detail and experience to attract more customers.',
     art: 'cup',
-    portfolio: 'clients',
-    clientCategory: 'hospitality',
+    /** Shown as Hotels & Villas and Restaurants & Cafés, without business names (hospitalityShowcase). */
+    portfolio: 'showcase',
   },
   {
     id: 'video-production',

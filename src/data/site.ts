@@ -28,9 +28,10 @@ export const business = {
  * How videos play. 'link': the card shows the cover and opens the video on the
  * platform in a new tab. 'embed': it plays on the website where the platform allows it.
  */
-export const videoPlayback = {
+export const videoPlayback: Record<string, 'link' | 'embed'> = {
   facebook: 'link',
-} as const satisfies Record<string, 'link' | 'embed'>;
+  tiktok: 'link',
+};
 
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${business.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
