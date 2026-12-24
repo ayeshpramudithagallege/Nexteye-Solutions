@@ -41,8 +41,8 @@ const browserOptions = () =>
   process.env.CHROME_PATH ? [{ executablePath: process.env.CHROME_PATH }] : [{ channel: 'msedge' }, { channel: 'chrome' }];
 
 /** A browser context: a fresh one, or (with --login) a saved profile you log in to once. */
-async function open() {
-  const headless = !LOGIN || process.env.FB_HEADLESS === '1';
+async function open(hidden = false) {
+  const headless = hidden || !LOGIN || process.env.FB_HEADLESS === '1';
   for (const opts of browserOptions()) {
     try {
       if (LOGIN)
@@ -69,7 +69,7 @@ async function ensureLoggedIn(ctx) {
     await rl.question('When you can see your Facebook feed, come back here and press Enter… ');
     rl.close();
   }
-  console.log('Logged in. Fetching covers…\n');
+  console.log('Logged in. Closing the login window and fetching covers in the background…\n');
 }
 
 /** Cover image: Facebook's own cover if the page gives one, else a screenshot of the video frame. */
@@ -121,12 +121,24 @@ if (!todo.length) {
 
 console.log(`Looking for ${todo.length} cover${todo.length > 1 ? 's' : ''}…\n`);
 fs.mkdirSync(OUT_DIR, { recursive: true });
-const ctx = await open();
-if (LOGIN && process.env.FB_HEADLESS !== '1') await ensureLoggedIn(ctx);
+const watch = (c) => (c.on('close', () => (c.closed = true)), c);
+let ctx = watch(await open());
+if (LOGIN && process.env.FB_HEADLESS !== '1') {
+  await ensureLoggedIn(ctx);
+  // The login is saved in the profile: carry on in a hidden browser, so closing the window can't stop the run.
+  await ctx.close().catch(() => {});
+  ctx = watch(await open(true));
+}
 let done = 0;
 for (const [i, v] of todo.entries()) {
   const label = `${String(i + 1).padStart(2)}/${todo.length}  ${v.url}`;
-  const buf = await coverFor(ctx, v.url);
+  let buf = await coverFor(ctx, v.url).catch(() => null);
+  if (buf === null && ctx.closed) {
+    // The browser went away: start it again and retry this video once.
+    await ctx.close().catch(() => {});
+    ctx = watch(await open(true));
+    buf = await coverFor(ctx, v.url).catch(() => null);
+  }
   if (!buf) {
     console.log(`  ✗ ${label}  (no cover found)`);
     continue;
@@ -141,10 +153,11 @@ for (const [i, v] of todo.entries()) {
     `      { url: '${v.url}'`
   );
   done++;
+  fs.writeFileSync(DATA, src); // save as we go
   console.log(`  ✓ ${label}`);
   await new Promise((r) => setTimeout(r, 1500));
 }
-await ctx.close();
+await ctx.close().catch(() => {});
 fs.writeFileSync(DATA, src);
 
 console.log(`\n${done} of ${todo.length} covers added.`);
