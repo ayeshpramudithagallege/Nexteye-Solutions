@@ -75,7 +75,10 @@ export function videoFigure(v: VideoItem, index: number): string {
   const link = external
     ? `<a class="vid__link" href="${esc(v.url)}" target="_blank" rel="noopener">Watch on ${p.label} <span aria-hidden="true">↗</span></a>`
     : '';
-  const poster = v.poster ? `<img src="${esc(v.poster)}" alt="" loading="lazy" decoding="async" />` : '';
+  // No cover frame available: show the NextEye logo so the card doesn't look broken.
+  const poster = v.poster
+    ? `<img src="${esc(v.poster)}" alt="" loading="lazy" decoding="async" />`
+    : '<img class="vid__brand" src="/logo-light-text.webp" alt="" width="440" height="155" loading="lazy" decoding="async" />';
 
   const face = p.embed
     ? `<button class="vid__face" type="button" data-embed="${esc(p.embed)}" data-kind="${p.platform === 'file' ? 'file' : 'frame'}" data-title="${esc(title)}" aria-label="Play ${esc(title)}">

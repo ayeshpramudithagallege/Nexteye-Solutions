@@ -187,7 +187,11 @@ export const hospitalityShowcase: ShowcaseGroup[] = [
     label: 'Hotels & Villas',
     videos: [
       { url: 'https://www.tiktok.com/@deep.sea.food.res/video/7608143896576527636', orientation: 'vertical', poster: '/portfolio/hospitality/tiktok-7608143896576527636.webp' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/story.php?story_fbid=122139620061481097&id=61594432916354', orientation: 'vertical' },
       { url: 'https://www.facebook.com/reel/3190536564484558', orientation: 'vertical', poster: '/portfolio/hospitality/fb-3190536564484558.webp' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/story.php?story_fbid=122139223083481097&id=61594432916354', orientation: 'vertical' },
       { url: 'https://www.facebook.com/reel/1769323324346219', orientation: 'vertical', poster: '/portfolio/hospitality/fb-1769323324346219.webp' },
       { url: 'https://www.facebook.com/reel/963826889904725', orientation: 'vertical', poster: '/portfolio/hospitality/fb-963826889904725.webp' },
       { url: 'https://www.facebook.com/reel/1561838009303586', orientation: 'vertical', poster: '/portfolio/hospitality/fb-1561838009303586.webp' },
@@ -207,28 +211,30 @@ export const hospitalityShowcase: ShowcaseGroup[] = [
       { url: 'https://www.facebook.com/reel/1692975915627638', orientation: 'vertical', poster: '/portfolio/hospitality/fb-1692975915627638.webp' },
       { url: 'https://www.tiktok.com/@deep.sea.food.res/video/7569238034571447560', orientation: 'vertical', poster: '/portfolio/hospitality/tiktok-7569238034571447560.webp' },
       { url: 'https://www.facebook.com/reel/1207158371654022', orientation: 'vertical', poster: '/portfolio/hospitality/fb-1207158371654022.webp' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/1113144868362713', orientation: 'vertical' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/2381139329310268', orientation: 'vertical' },
       { url: 'https://www.facebook.com/reel/1182084054766993', orientation: 'vertical', poster: '/portfolio/hospitality/fb-1182084054766993.webp' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/1813502319902784', orientation: 'vertical' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/1916485519346391', orientation: 'vertical' },
       { url: 'https://www.facebook.com/reel/1695540365690389', orientation: 'vertical', poster: '/portfolio/hospitality/fb-1695540365690389.webp' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/1871426290520551', orientation: 'vertical' },
       { url: 'https://www.facebook.com/reel/1881381056396330', orientation: 'vertical', poster: '/portfolio/hospitality/fb-1881381056396330.webp' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/1672597877577444', orientation: 'vertical' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/1131418686308939', orientation: 'vertical' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/4423908104498345', orientation: 'vertical' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/1022684457556061', orientation: 'vertical' },
     ],
   },
 ];
-// Not added yet: Facebook says these reels are not public ("you don't have permission to view it").
-// Make them Public on Facebook, then add them above.
-// Hotels & Villas:
-//   https://www.facebook.com/share/r/1514d4fQzsB/
-//   https://www.facebook.com/share/r/1GBmgR5BDS/
-// Restaurants & Cafés:
-//   https://www.facebook.com/share/r/1SrkV58qab/
-//   https://www.facebook.com/share/r/1MW72DT6C8/
-//   https://www.facebook.com/share/r/1ENCtVfQ1W/
-//   https://www.facebook.com/share/r/156y8DuXXkC/
-//   https://www.facebook.com/share/r/1AKDhkNjZp/
-//   https://www.facebook.com/share/r/18sYsADpys/
-//   https://www.facebook.com/share/r/1QfpFCwgsE/
-//   https://www.facebook.com/share/r/17veXUn5ZY/
-//   https://www.facebook.com/share/r/1NAAtbBRvs/
-
 /* ---------------------------------------------------------------- */
 /* 4–7. Client projects                                              */
 /* ---------------------------------------------------------------- */
