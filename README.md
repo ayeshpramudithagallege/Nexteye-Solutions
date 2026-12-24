@@ -54,7 +54,8 @@ Tip: Facebook share links (`facebook.com/share/…`) can't play on the site. Ope
 address from the browser (`facebook.com/reel/<number>`) before adding it.
 Hospitality videos go in `hospitalityShowcase` in `src/data/portfolio.ts` (Hotels & Villas, Restaurants & Cafés).
 That tab shows no business names. Reels limited to Sri Lanka have no cover frame we can fetch, so they show the
-NextEye logo; add a `poster` image to give one a cover.
+NextEye logo. Run `npm run grab-covers` on a computer in Sri Lanka to fetch their covers automatically
+(it uses Microsoft Edge or Chrome), then commit and push.
 Facebook and TikTok videos open on their site in a new tab (`videoPlayback` in `src/data/site.ts`).
 Set one to `'embed'` to play them on the site where Facebook allows it.
 If a Facebook video shows "Unavailable: this video can't be embedded" (common for reels with licensed
