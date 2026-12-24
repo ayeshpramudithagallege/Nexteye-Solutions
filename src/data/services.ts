@@ -53,7 +53,8 @@ export const services: Service[] = [
     description: 
       'Professional cinematic vehicle photography and video shoots for vehicle sellers, dealerships and automotive businesses, showcasing every vehicle with stunning visuals that attract potential buyers.',
     art: 'car',
-    portfolio: 'clients',
+    /** Videos from vehicleShowcase; the tags still list the vehicle clients. */
+    portfolio: 'showcase',
     clientCategory: 'vehicle',
   },
   {

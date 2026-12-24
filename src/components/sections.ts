@@ -1,4 +1,4 @@
-import { clients, designCategories, designs, grandOpenings, hospitalityShowcase, photoCategories, photoEvents } from '../data/portfolio';
+import { clients, designCategories, designs, grandOpenings, photoCategories, photoEvents, showcases } from '../data/portfolio';
 import { activeServices } from '../data/services';
 import { business, copy, socials, whatsappLink } from '../data/site';
 import type { Service } from '../data/types';
@@ -54,7 +54,10 @@ function serviceTags(s: Service): string[] {
   if (s.portfolio === 'photo-events') return photoCategories.map((c) => c.label.replace(' Photography', ''));
   if (s.portfolio === 'clients') return clients.filter((c) => c.category === s.clientCategory).map((c) => c.name);
   if (s.portfolio === 'design') return designCategories.filter((c) => designs.some((d) => d.category === c.id)).map((c) => c.label);
-  if (s.portfolio === 'showcase') return hospitalityShowcase.map((g) => g.label);
+  if (s.portfolio === 'showcase')
+    return s.clientCategory
+      ? clients.filter((c) => c.category === s.clientCategory).map((c) => c.name)
+      : (showcases[s.id] ?? []).map((g) => g.label);
   return [];
 }
 
@@ -107,7 +110,7 @@ function panelContent(s: Service): string {
         : emptyState(`${s.name} projects`);
     }
     case 'showcase': {
-      const groups = hospitalityShowcase.filter((g) => g.videos.length);
+      const groups = (showcases[s.id] ?? []).filter((g) => g.videos.length);
       if (!groups.length) return emptyState(`${s.name} videos`);
       return groups
         .map(
@@ -135,7 +138,7 @@ function serviceCount(s: Service): number {
   if (s.portfolio === 'events') return grandOpenings.length;
   if (s.portfolio === 'photo-events') return photoEvents.length;
   if (s.portfolio === 'design') return designs.length;
-  if (s.portfolio === 'showcase') return hospitalityShowcase.reduce((n, g) => n + g.videos.length, 0);
+  if (s.portfolio === 'showcase') return (showcases[s.id] ?? []).reduce((n, g) => n + g.videos.length, 0);
   return clients.filter((c) => c.category === s.clientCategory).length;
 }
 
