@@ -50,7 +50,7 @@ export const socials: SocialLink[] = [
 /** Homepage copy. Kept to statements drawn from the business information above. */
 export const copy = {
   heroLede:
-    'Grand opening coverage, event photography, promotional and vehicle videos, short-form content, graphic design and websites, from Galle and Hikkaduwa since 2020.',
+    'Grand opening coverage, event photography, promotional and vehicle videos, short-form content, graphic design and street interviews, from Galle and Hikkaduwa since 2020.',
   aboutText:
     'NextEye Solutions is a digital marketing studio based in Galle and Hikkaduwa, Sri Lanka. Since 2020 we have been filming grand openings, photographing events and producing videos and designs for restaurants, villas, shops and vehicle dealers, so local brands can reach the next level.',
   /** Words in aboutText to highlight in red (matched case-insensitively, punctuation ignored). */

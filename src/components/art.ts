@@ -54,14 +54,13 @@ const shapes: Record<ArtKey, string> = {
     <path d="M60 230 L 150 150 M340 90 L 250 170" stroke="${R}"/>
     <circle cx="150" cy="150" r="6" stroke="${R}"/><circle cx="250" cy="170" r="6" stroke="${R}"/>
     <path d="M200 40 L 230 100 L 200 120 L 170 100 Z M200 120 V 140"/>`,
-  // browser window with layout blocks and code brackets: websites
-  browser: `<rect x="50" y="50" width="300" height="200" rx="14"/>
-    <path d="M50 86 H 350"/>
-    <circle cx="72" cy="68" r="5" stroke="${R}"/><circle cx="90" cy="68" r="5"/><circle cx="108" cy="68" r="5"/>
-    <rect x="74" y="106" width="120" height="70" rx="6"/>
-    <path d="M214 112 H 326 M214 134 H 300 M214 156 H 316"/>
-    <path d="M74 200 H 180 M74 222 H 150"/>
-    <path d="M250 194 L 228 212 L 250 230 M290 194 L 312 212 L 290 230 M278 190 L 262 234" stroke="${R}"/>`,
+  // microphone with a speech bubble: street interviews
+  mic: `<rect x="160" y="40" width="64" height="110" rx="32"/>
+    <path d="M176 76 H 208 M176 96 H 208 M176 116 H 208"/>
+    <path d="M140 130 C 140 176, 244 176, 244 130"/>
+    <path d="M192 162 V 236 M156 248 H 228"/>
+    <path d="M262 64 H 350 a 12 12 0 0 1 12 12 V 124 a 12 12 0 0 1 -12 12 H 300 L 280 156 L 284 136 H 262 a 12 12 0 0 1 -12 -12 V 76 a 12 12 0 0 1 12 -12 Z" stroke="${R}"/>
+    <path d="M276 92 H 336 M276 110 H 316"/>`,
 };
 
 export const art = (key: ArtKey) =>
