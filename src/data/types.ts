@@ -58,7 +58,7 @@ export interface EventItem {
   photosUrl?: string;
 }
 
-export type ClientCategoryId = 'hospitality' | 'video-production' | 'vehicle' | 'short-videos' | 'web';
+export type ClientCategoryId = 'hospitality' | 'video-production' | 'vehicle' | 'short-videos';
 
 /** A client with a dedicated project view. */
 export interface Client {
@@ -85,7 +85,7 @@ export interface DesignItem {
 }
 
 /** Visual for a service card: one of the line drawings in components/art.ts. */
-export type ArtKey = 'ribbon' | 'camera' | 'cup' | 'clapper' | 'car' | 'star' | 'phone' | 'pen' | 'browser';
+export type ArtKey = 'ribbon' | 'camera' | 'cup' | 'clapper' | 'car' | 'star' | 'phone' | 'pen' | 'mic';
 
 export type PortfolioKind = 'events' | 'photo-events' | 'clients' | 'design' | 'showcase';
 

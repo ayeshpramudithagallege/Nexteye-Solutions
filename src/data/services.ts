@@ -42,7 +42,8 @@ export const services: Service[] = [
     description: 
       'Creative and high-quality promotional video production for brands and businesses, bringing your products, services and brand story to life through engaging visual storytelling.',
     art: 'clapper',
-    portfolio: 'clients',
+    /** Videos from videoProductionShowcase; the tags still list the clients. */
+    portfolio: 'showcase',
     clientCategory: 'video-production',
   },
   {
@@ -58,16 +59,15 @@ export const services: Service[] = [
     clientCategory: 'vehicle',
   },
   {
-    id: 'web-development',
+    id: 'street-interviews',
     enabled: true,
-    name: 'Website Design & Development',
-    short: 'Web Development',
+    name: 'Street Interviews',
+    short: 'Street Interviews',
     description:
-      'Designing and developing modern, responsive, and high-performance websites that strengthen your brand and grow your business online.',
-    art: 'browser',
-    portfolio: 'clients',
-    /** Website projects go in portfolio.ts with category: 'web'. */
-    clientCategory: 'web',
+      'Street interview videos filmed on location, putting your brand’s questions to people on the street for engaging, shareable social media content.',
+    art: 'mic',
+    /** Videos from streetInterviewShowcase in portfolio.ts. */
+    portfolio: 'showcase',
   },
   {
     id: 'short-videos',

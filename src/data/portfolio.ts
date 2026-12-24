@@ -284,10 +284,45 @@ export const vehicleShowcase: ShowcaseGroup[] = [
   },
 ];
 
+/* ---------------------------------------------------------------- */
+/* 4. Video production                                                */
+/* ---------------------------------------------------------------- */
+export const videoProductionShowcase: ShowcaseGroup[] = [
+  {
+    id: 'video-production',
+    label: 'Video Production',
+    videos: [
+      { url: 'https://www.facebook.com/reel/1953631969146057', orientation: 'vertical', poster: '/portfolio/video-production/fb-1953631969146057.webp' },
+      { url: 'https://www.facebook.com/reel/1000204556143463', orientation: 'vertical', poster: '/portfolio/video-production/fb-1000204556143463.webp' },
+    ],
+  },
+];
+
+/* ---------------------------------------------------------------- */
+/* 6. Street interviews                                               */
+/* ---------------------------------------------------------------- */
+export const streetInterviewShowcase: ShowcaseGroup[] = [
+  {
+    id: 'street-interviews',
+    label: 'Street Interviews',
+    videos: [
+      { url: 'https://www.facebook.com/reel/1007962955345558', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-1007962955345558.webp' },
+      { url: 'https://www.facebook.com/reel/933162993118201', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-933162993118201.webp' },
+      { url: 'https://www.facebook.com/reel/1016563011448804', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-1016563011448804.webp' },
+      { url: 'https://www.facebook.com/reel/1865795080983612', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-1865795080983612.webp' },
+      { url: 'https://www.facebook.com/reel/4509235375959040', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-4509235375959040.webp' },
+      { url: 'https://www.facebook.com/reel/1531709305031526', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-1531709305031526.webp' },
+      { url: 'https://www.facebook.com/reel/999360192878785', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-999360192878785.webp' },
+    ],
+  },
+];
+
 /** Services whose tab shows videos grouped by type (portfolio: 'showcase'), by service id. */
 export const showcases: Record<string, ShowcaseGroup[]> = {
   hospitality: hospitalityShowcase,
+  'video-production': videoProductionShowcase,
   vehicle: vehicleShowcase,
+  'street-interviews': streetInterviewShowcase,
 };
 
 /* ---------------------------------------------------------------- */
@@ -310,8 +345,6 @@ export const clients: Client[] = [
   { id: 'tharusha-holding', name: 'Tharusha Holding', category: 'vehicle', videos: [] },
   { id: 'ravi-auto-hub', name: 'Ravi Auto Hub', category: 'vehicle', videos: [] },
   { id: 'vijayamuni-motors', name: 'Vijayamuni Motors', category: 'vehicle', videos: [] },
-
-  // 6. Website Design & Development: add website projects with category: 'web'.
 
   // 7. Short Videos & Creative Productions
   { id: 'sellx', name: 'SellX', category: 'short-videos', videos: [] },
