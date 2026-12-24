@@ -76,7 +76,8 @@ export const services: Service[] = [
     short: 'Short Videos',
     description: 'Short-form vertical videos and creative productions for social media.',
     art: 'phone',
-    portfolio: 'clients',
+    /** Videos from shortVideoShowcase; the tags still list the clients. */
+    portfolio: 'showcase',
     clientCategory: 'short-videos',
   },
   {

@@ -104,7 +104,9 @@ async function coverFor(ctx, url) {
     if (!box || box.width < 150) return null;
     await page.mouse.move(0, 0); // keep Facebook's player controls hidden
     await page.waitForTimeout(800);
-    return await page.screenshot({ clip: box, type: 'png' });
+    // Leave out Facebook's caption bar (page name, post text) at the bottom and the corner icon at the top.
+    const clip = { x: box.x, y: box.y + box.height * 0.04, width: box.width, height: box.height * 0.76 };
+    return await page.screenshot({ clip, type: 'png' });
   } catch {
     return null;
   } finally {
@@ -149,8 +151,8 @@ for (const [i, v] of todo.entries()) {
   src = src.replace(v.text, `{ url: '${v.url}', orientation: '${v.orientation}', poster: '${poster}' }`);
   // The "no cover available" note above the entry no longer applies.
   src = src.replace(
-    `      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.\n      { url: '${v.url}'`,
-    `      { url: '${v.url}'`
+    new RegExp(`      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available\\.\\r?\\n(?=      \\{ url: '${v.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}')`),
+    ''
   );
   done++;
   fs.writeFileSync(DATA, src); // save as we go
