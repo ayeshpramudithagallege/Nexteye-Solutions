@@ -232,6 +232,10 @@ export const hospitalityShowcase: ShowcaseGroup[] = [
       { url: 'https://www.facebook.com/reel/4423908104498345', orientation: 'vertical' },
       // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
       { url: 'https://www.facebook.com/reel/1022684457556061', orientation: 'vertical' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/1388997069837932', orientation: 'vertical' },
+      // Limited to viewers in Sri Lanka / logged in to Facebook: no cover available.
+      { url: 'https://www.facebook.com/reel/2314771955973273', orientation: 'vertical' },
     ],
   },
 ];
