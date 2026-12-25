@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc",
     "optimize-images": "node scripts/optimize-images.mjs",
-    "grab-covers": "node scripts/grab-covers.mjs"
+    "grab-covers": "node scripts/grab-covers.mjs",
+    "grab-designs": "node scripts/grab-designs.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1",
