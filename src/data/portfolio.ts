@@ -341,6 +341,12 @@ export const videoProductionShowcase: ShowcaseGroup[] = [
       { url: 'https://www.facebook.com/reel/1442558547850793', orientation: 'vertical', poster: '/portfolio/video-production/fb-1442558547850793.webp' },
       { url: 'https://www.facebook.com/reel/2403745263733033', orientation: 'vertical', poster: '/portfolio/video-production/fb-2403745263733033.webp' },
       { url: 'https://www.facebook.com/reel/1193013289856182', orientation: 'vertical', poster: '/portfolio/video-production/fb-1193013289856182.webp' },
+      { url: 'https://www.facebook.com/reel/1632840081361626', orientation: 'vertical', poster: '/portfolio/video-production/fb-1632840081361626.webp' },
+      { url: 'https://www.facebook.com/reel/2233193710511811', orientation: 'vertical', poster: '/portfolio/video-production/fb-2233193710511811.webp' },
+      { url: 'https://www.facebook.com/reel/2501638806955462', orientation: 'vertical', poster: '/portfolio/video-production/fb-2501638806955462.webp' },
+      { url: 'https://www.facebook.com/reel/1579888469949656', orientation: 'vertical', poster: '/portfolio/video-production/fb-1579888469949656.webp' },
+      { url: 'https://www.facebook.com/reel/2501095510352677', orientation: 'vertical', poster: '/portfolio/video-production/fb-2501095510352677.webp' },
+      { url: 'https://www.facebook.com/reel/1727541792235515', orientation: 'vertical', poster: '/portfolio/video-production/fb-1727541792235515.webp' },
     ],
   },
   {
@@ -401,6 +407,7 @@ export const videoProductionShowcase: ShowcaseGroup[] = [
       { url: 'https://www.facebook.com/reel/1264590662543754', orientation: 'vertical', poster: '/portfolio/video-production/fb-1264590662543754.webp' },
       { url: 'https://www.facebook.com/reel/2304011200172552', orientation: 'vertical', poster: '/portfolio/video-production/fb-2304011200172552.webp' },
       { url: 'https://www.facebook.com/reel/1184367007509019', orientation: 'vertical', poster: '/portfolio/video-production/fb-1184367007509019.webp' },
+      { url: 'https://www.facebook.com/reel/1096515406304092', orientation: 'vertical', poster: '/portfolio/video-production/fb-1096515406304092.webp' },
     ],
   },
 ];
