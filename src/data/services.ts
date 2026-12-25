@@ -42,9 +42,8 @@ export const services: Service[] = [
     description: 
       'Creative and high-quality promotional video production for brands and businesses, bringing your products, services and brand story to life through engaging visual storytelling.',
     art: 'clapper',
-    /** Videos from videoProductionShowcase; the tags still list the clients. */
+    /** Videos from videoProductionShowcase, by category; the tags list the categories. */
     portfolio: 'showcase',
-    clientCategory: 'video-production',
   },
   {
     id: 'vehicle',
