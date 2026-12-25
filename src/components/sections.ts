@@ -54,10 +54,11 @@ function serviceTags(s: Service): string[] {
   if (s.portfolio === 'photo-events') return photoCategories.map((c) => c.label.replace(' Photography', ''));
   if (s.portfolio === 'clients') return clients.filter((c) => c.category === s.clientCategory).map((c) => c.name);
   if (s.portfolio === 'design') return designCategories.filter((c) => designs.some((d) => d.category === c.id)).map((c) => c.label);
-  if (s.portfolio === 'showcase')
-    return s.clientCategory
-      ? clients.filter((c) => c.category === s.clientCategory).map((c) => c.name)
-      : (showcases[s.id] ?? []).map((g) => g.label);
+  // Categories only, never business names; a single category would just repeat the service name.
+  if (s.portfolio === 'showcase') {
+    const groups = showcases[s.id] ?? [];
+    return groups.length > 1 ? groups.map((g) => g.label) : [];
+  }
   return [];
 }
 

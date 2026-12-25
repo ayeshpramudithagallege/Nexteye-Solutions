@@ -53,9 +53,8 @@ export const services: Service[] = [
     description: 
       'Professional cinematic vehicle photography and video shoots for vehicle sellers, dealerships and automotive businesses, showcasing every vehicle with stunning visuals that attract potential buyers.',
     art: 'car',
-    /** Videos from vehicleShowcase; the tags still list the vehicle clients. */
+    /** Videos from vehicleShowcase. */
     portfolio: 'showcase',
-    clientCategory: 'vehicle',
   },
   {
     id: 'street-interviews',
@@ -75,9 +74,8 @@ export const services: Service[] = [
     short: 'Short Videos',
     description: 'Short-form vertical videos and creative productions for social media.',
     art: 'phone',
-    /** Videos from shortVideoShowcase; the tags still list the clients. */
+    /** Videos from shortVideoShowcase. */
     portfolio: 'showcase',
-    clientCategory: 'short-videos',
   },
   {
     id: 'graphic-design',
