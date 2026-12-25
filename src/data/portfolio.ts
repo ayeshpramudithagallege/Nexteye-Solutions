@@ -404,6 +404,9 @@ export const streetInterviewShowcase: ShowcaseGroup[] = [
       { url: 'https://www.facebook.com/reel/4509235375959040', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-4509235375959040.webp' },
       { url: 'https://www.facebook.com/reel/1531709305031526', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-1531709305031526.webp' },
       { url: 'https://www.facebook.com/reel/999360192878785', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-999360192878785.webp' },
+      { url: 'https://www.facebook.com/reel/1463081798841567', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-1463081798841567.webp' },
+      { url: 'https://www.facebook.com/reel/2142750873251663', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-2142750873251663.webp' },
+      { url: 'https://www.facebook.com/reel/1012188278383019', orientation: 'vertical', poster: '/portfolio/street-interviews/fb-1012188278383019.webp' },
     ],
   },
 ];
