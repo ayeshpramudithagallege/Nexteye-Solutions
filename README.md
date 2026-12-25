@@ -52,5 +52,4 @@ Every push to `main` then updates the live site automatically. Vercel and Cloudf
 ## Optional details still open
 
 - Google Maps link: `business.mapsUrl` in `src/data/site.ts` (empty = no map link)
-- CEO name spelling: `business.owner` in `src/data/site.ts` and the JSON-LD in `index.html`
 - The "How we work" steps in `src/data/site.ts` are generic: adjust them to how you work

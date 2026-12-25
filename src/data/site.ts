@@ -21,7 +21,7 @@ export const business = {
   hours: '8.00 am – 6.00 pm',
   /** Google Maps link for the address. TODO (owner): add when ready. */
   mapsUrl: '',
-  owner: { name: 'Nimesh Gallge', role: 'CEO' },
+  owner: { name: 'Nimesh Gallege', role: 'CEO' },
   tagline: 'Build Your Brand. Reach the Next Level.',
   altTagline: 'The Future of Next-Gen Digital Marketing.',
 } as const;

@@ -346,7 +346,7 @@ em { font-style: normal; color: var(--red); }
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .nav__links, .nav .btn--small { display: none; }
-  .nav__burger { display: grid; gap: 6px; margin-left: auto; background: none; border: 0; padding: .6rem; cursor: pointer; color: inherit; position: relative; z-index: 60; }
+  .nav__burger { display: grid; place-content: center; gap: 6px; min-width: 44px; min-height: 44px; margin-left: auto; background: none; border: 0; padding: .6rem; cursor: pointer; color: inherit; position: relative; z-index: 60; }
   .nav__burger span { display: block; width: 26px; height: 2px; background: currentColor; transition: transform .35s var(--ease-out); }
   .nav__burger[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
   .nav__burger[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
@@ -440,7 +440,8 @@ em { font-style: normal; color: var(--red); }
 .project__title { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.02em; line-height: 1.2; }
 .project__meta { display: block; }
 .project__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin-top: .45rem; font-size: .9rem; color: var(--muted-dark); }
-.project__count, .project__count { color: #fff; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); padding: .4rem .7rem; border-radius: 999px; }
+.project__count { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+  color: #fff; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); padding: .4rem .7rem; border-radius: 999px; }
 .project:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 18px; }
 
 /* branded name tile used while an event has no cover photo */
@@ -623,4 +624,10 @@ em { font-style: normal; color: var(--red); }
 @media (prefers-reduced-motion: reduce) {
   .panels .project, .card .card__foot { opacity: 1; translate: none; transform: none; }
   .tile__ring { animation: none; }
+}
+
+/* ---------- touch screens: larger tap areas without changing the layout ---------- */
+@media (pointer: coarse) {
+  .card__link, .social, .contact__details a { position: relative; }
+  .card__link::after, .social::after, .contact__details a::after { content: ''; position: absolute; inset: -10px -6px; }
 }
