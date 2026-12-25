@@ -608,9 +608,9 @@ em { font-style: normal; color: var(--red); }
 .footer__socials .social:hover { color: #fff; }
 
 /* ---------- floating WhatsApp ---------- */
-.wa-fab { position: fixed; right: clamp(1rem, 2.5vw, 1.75rem); bottom: clamp(1rem, 2.5vw, 1.75rem); z-index: 40; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .4s var(--ease-out); }
+.wa-fab { position: fixed; right: clamp(1rem, 2.5vw, 1.75rem); bottom: clamp(1rem, 2.5vw, 1.75rem); z-index: 40; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; border: 2px solid rgba(255, 255, 255, .85); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: transform .4s var(--ease-out); }
 .wa-fab svg { width: 30px; height: 30px; }
-.wa-fab:hover { transform: scale(1.08); }
+.wa-fab:hover { transform: scale(1.08); background: var(--red-deep); }
 .wa-fab.is-away { transform: scale(0); pointer-events: none; }
 
 @media (max-width: 900px) {

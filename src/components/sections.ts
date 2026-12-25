@@ -206,7 +206,9 @@ export function initPortfolio(onSelect?: () => void) {
 
 export function renderAbout() {
   $('[data-words]').textContent = copy.aboutText;
-  $('[data-count-clients]').dataset.count = String(clients.length);
+  const count = $('[data-count-clients]');
+  count.dataset.count = String(business.clientCount);
+  count.dataset.suffix = '+';
   $('[data-established]').textContent = String(business.established);
   $('[data-location-short]').textContent = business.locationShort;
 }

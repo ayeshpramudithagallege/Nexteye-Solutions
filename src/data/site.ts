@@ -6,8 +6,10 @@ import type { SocialLink } from './types';
 export const business = {
   name: 'NextEye Solutions',
   established: 2020,
-  location: 'Galle / Hikkaduwa, Sri Lanka',
-  locationShort: 'Galle · Hikkaduwa',
+  location: 'Sri Lanka',
+  locationShort: 'Sri Lanka',
+  /** Shown in the About counter as "40+". */
+  clientCount: 40,
   email: 'nexteyesolution360@gmail.com',
   /** Local format, as printed on the site. */
   phoneDisplay: '076 206 6866',
@@ -15,7 +17,7 @@ export const business = {
   phoneIntl: '+94762066866',
   whatsapp: '94762066866',
   /** Shown in the contact section. Leave empty to hide. */
-  address: 'Hikkaduwa, Galle',
+  address: 'Sri Lanka',
   hours: '8.00 am – 6.00 pm',
   /** Google Maps link for the address. TODO (owner): add when ready. */
   mapsUrl: '',
@@ -50,9 +52,9 @@ export const socials: SocialLink[] = [
 /** Homepage copy. Kept to statements drawn from the business information above. */
 export const copy = {
   heroLede:
-    'Grand opening coverage, event photography, promotional and vehicle videos, short-form content, graphic design and street interviews, from Galle and Hikkaduwa since 2020.',
+    'Grand opening coverage, event photography, promotional and vehicle videos, short-form content, graphic design and street interviews, across Sri Lanka since 2020.',
   aboutText:
-    'NextEye Solutions is a digital marketing studio based in Galle and Hikkaduwa, Sri Lanka. Since 2020 we have been filming grand openings, photographing events and producing videos and designs for restaurants, villas, shops and vehicle dealers, so local brands can reach the next level.',
+    'NextEye Solutions is a digital marketing studio based in Sri Lanka. Since 2020 we have been filming grand openings, photographing events and producing videos and designs for restaurants, villas, shops and vehicle dealers, so local brands can reach the next level.',
   /** Words in aboutText to highlight in red (matched case-insensitively, punctuation ignored). */
   aboutHighlight: ['reach', 'the', 'next', 'level'],
   /**
