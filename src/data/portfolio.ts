@@ -491,6 +491,21 @@ export const designCategories: { id: DesignCategoryId; label: string }[] = [
 ];
 
 export const designs: DesignItem[] = [
-  // { id: 'chill-cafe-menu', title: 'Menu design', client: 'Chill Cafe', category: 'menus',
-  //   image: { src: '/portfolio/design/chill-cafe-menu.webp', thumb: '/portfolio/design/chill-cafe-menu-thumb.webp', alt: '…', width: 1200, height: 1500 } },
+  { id: 'fb-1641550371319213', category: 'social-media', image: { src: '/portfolio/design/fb-1641550371319213.webp', thumb: '/portfolio/design/fb-1641550371319213-thumb.webp', alt: 'Social media post design', width: 394, height: 519 } },
+  { id: 'fb-1643118151162435', category: 'social-media', image: { src: '/portfolio/design/fb-1643118151162435.webp', thumb: '/portfolio/design/fb-1643118151162435-thumb.webp', alt: 'Social media post design', width: 480, height: 525 } },
+  { id: 'fb-1548677267273191', category: 'social-media', image: { src: '/portfolio/design/fb-1548677267273191.webp', thumb: '/portfolio/design/fb-1548677267273191-thumb.webp', alt: 'Social media post design', width: 526, height: 526 } },
+  { id: 'fb-1604868664990758', category: 'banners', image: { src: '/portfolio/design/fb-1604868664990758.webp', thumb: '/portfolio/design/fb-1604868664990758-thumb.webp', alt: 'Banner design', width: 747, height: 280 } },
+  { id: 'fb-1640329284778029', category: 'social-media', image: { src: '/portfolio/design/fb-1640329284778029.webp', thumb: '/portfolio/design/fb-1640329284778029-thumb.webp', alt: 'Social media post design', width: 526, height: 526 } },
+  { id: 'fb-1641282218016069', category: 'social-media', image: { src: '/portfolio/design/fb-1641282218016069.webp', thumb: '/portfolio/design/fb-1641282218016069-thumb.webp', alt: 'Social media post design', width: 526, height: 526 } },
+  { id: 'fb-122141274867481097', category: 'social-media', image: { src: '/portfolio/design/fb-122141274867481097.webp', thumb: '/portfolio/design/fb-122141274867481097-thumb.webp', alt: 'Social media post design', width: 403, height: 504 } },
+  { id: 'fb-122141729505481097', category: 'social-media', image: { src: '/portfolio/design/fb-122141729505481097.webp', thumb: '/portfolio/design/fb-122141729505481097-thumb.webp', alt: 'Social media post design', width: 480, height: 525 } },
+  { id: 'fb-122144022357022415', category: 'social-media', image: { src: '/portfolio/design/fb-122144022357022415.webp', thumb: '/portfolio/design/fb-122144022357022415-thumb.webp', alt: 'Social media post design', width: 526, height: 526 } },
+  { id: 'fb-122143962927022415', category: 'social-media', image: { src: '/portfolio/design/fb-122143962927022415.webp', thumb: '/portfolio/design/fb-122143962927022415-thumb.webp', alt: 'Social media post design', width: 526, height: 526 } },
+  { id: 'fb-122142671721022415', category: 'social-media', image: { src: '/portfolio/design/fb-122142671721022415.webp', thumb: '/portfolio/design/fb-122142671721022415-thumb.webp', alt: 'Social media post design', width: 526, height: 526 } },
+  { id: 'fb-122139821385022415', category: 'social-media', image: { src: '/portfolio/design/fb-122139821385022415.webp', thumb: '/portfolio/design/fb-122139821385022415-thumb.webp', alt: 'Social media post design', width: 394, height: 506 } },
+  { id: 'fb-122140398147022415', category: 'social-media', image: { src: '/portfolio/design/fb-122140398147022415.webp', thumb: '/portfolio/design/fb-122140398147022415-thumb.webp', alt: 'Social media post design', width: 403, height: 504 } },
+  { id: 'fb-1835725221893801', category: 'social-media', image: { src: '/portfolio/design/fb-1835725221893801.webp', thumb: '/portfolio/design/fb-1835725221893801-thumb.webp', alt: 'Social media post design', width: 394, height: 524 } },
+  { id: 'fb-1840422261424097', category: 'social-media', image: { src: '/portfolio/design/fb-1840422261424097.webp', thumb: '/portfolio/design/fb-1840422261424097-thumb.webp', alt: 'Social media post design', width: 403, height: 504 } },
+  { id: 'fb-1852553173544339', category: 'menus', image: { src: '/portfolio/design/fb-1852553173544339.webp', thumb: '/portfolio/design/fb-1852553173544339-thumb.webp', alt: 'Menu design', width: 384, height: 480 } },
+  { id: 'fb-1860224682777188', category: 'social-media', image: { src: '/portfolio/design/fb-1860224682777188.webp', thumb: '/portfolio/design/fb-1860224682777188-thumb.webp', alt: 'Social media post design', width: 403, height: 504 } },
 ];
