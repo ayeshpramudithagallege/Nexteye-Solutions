@@ -58,20 +58,6 @@ export interface EventItem {
   photosUrl?: string;
 }
 
-export type ClientCategoryId = 'hospitality' | 'video-production' | 'vehicle' | 'short-videos';
-
-/** A client with a dedicated project view. */
-export interface Client {
-  id: string;
-  name: string;
-  category: ClientCategoryId;
-  description?: string;
-  location?: string;
-  cover?: ImageItem;
-  videos: VideoItem[];
-  images?: ImageItem[];
-}
-
 export type PhotoCategoryId = 'birthday' | 'preschool' | 'anniversary' | 'graduation' | 'other';
 export type DesignCategoryId = 'social-media' | 'posters-flyers' | 'branding' | 'banners' | 'menus' | 'other';
 
@@ -87,7 +73,7 @@ export interface DesignItem {
 /** Visual for a service card: one of the line drawings in components/art.ts. */
 export type ArtKey = 'ribbon' | 'camera' | 'cup' | 'clapper' | 'car' | 'star' | 'phone' | 'pen' | 'mic';
 
-export type PortfolioKind = 'events' | 'photo-events' | 'clients' | 'design' | 'showcase';
+export type PortfolioKind = 'events' | 'photo-events' | 'design' | 'showcase';
 
 export interface Service {
   id: string;
@@ -100,8 +86,6 @@ export interface Service {
   art: ArtKey;
   /** Which portfolio tab shows this service's work. */
   portfolio: PortfolioKind;
-  /** For client-based services: which clients belong here. */
-  clientCategory?: ClientCategoryId;
 }
 
 /** A group of videos shown by industry, without naming the businesses. */

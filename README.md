@@ -1,70 +1,56 @@
 # NextEye Solutions website
 
-Single-page site built with [Vite](https://vite.dev) and TypeScript (no framework, no backend).
+A fast, static one-page site (Vite + TypeScript, no backend). Every word, video and image lives in
+the source code under `src/data/`, so the site can be hosted for free on any static host.
 
 ```bash
-npm install
-npm run dev              # local dev server
-npm run build            # type-check + production build into dist/
-npm run preview          # serve the production build
-npm run optimize-images  # resize photos for the portfolio (see below)
+npm install          # once
+npm run dev          # local preview at http://localhost:5173
+npm run build        # production build into dist/
 ```
 
-## Where content lives
+## Where the content is
 
-Everything on the page is generated from typed data files. Edit these, not the HTML:
+| File | What it holds |
+|---|---|
+| `src/data/site.ts` | Business details (phone, email, hours, CEO, client count), social links, page text |
+| `src/data/services.ts` | The 8 services: name, description, drawing, which portfolio tab they use |
+| `src/data/portfolio.ts` | All portfolio work: grand openings, photo shoots, video showcases, graphic designs |
+| `index.html` | Page structure, page title, Google/social descriptions |
+| `public/portfolio/` | Covers, thumbnails and design images |
 
-| File | What it controls |
-| --- | --- |
-| `src/data/site.ts` | Business name, email, phone/WhatsApp, location, taglines, social links, About text, process steps |
-| `src/data/services.ts` | The services list (cards, ticker, portfolio tabs, form options). Service 6 is `enabled: false` until its details are confirmed |
-| `src/data/portfolio.ts` | Grand openings, photo shoots, client projects (videos), graphic design |
-| `src/data/types.ts` | The shape of each entry (`npm run build` fails on a typo) |
+### Adding work
 
-Empty lists show a neutral "being added" message, so no placeholder work is ever displayed.
+- **A video** (Hospitality, Video Production, Vehicle, Street Interviews, Short Videos): add a line to the
+  right group in `portfolio.ts`, e.g.
+  `{ url: 'https://www.facebook.com/reel/123…', orientation: 'vertical', poster: '/portfolio/vehicle/fb-123….webp' }`.
+  Use the full `facebook.com/reel/<number>` address (open a `share/…` link and copy it from the browser).
+  Videos open on Facebook or TikTok (`videoPlayback` in `site.ts`).
+- **A video cover** that Facebook only shows in Sri Lanka or when logged in: leave out `poster`, then run
+  `npm run grab-covers -- --login` on your computer. It uses your Facebook login, kept in `.fb-profile/`
+  on that computer only and never committed.
+- **A graphic design**: put the image through `npm run optimize-images` (see the script) or add it to
+  `public/portfolio/design/` with a `-thumb.webp`, then add an entry to `designs` in `portfolio.ts`.
+  Facebook posts hidden when logged out can be listed in `scripts/pending-designs.json` and fetched with
+  `npm run grab-designs`.
+- **A grand opening or photo shoot**: copy an existing entry in `grandOpenings` or `photoEvents`.
 
-### Adding videos
+Hospitality videos show no business names; service cards list categories only, never client names.
 
-Paste the public URL into a client's or event's `videos` array, with the orientation:
+## Publishing (Netlify, free)
 
-```ts
-videos: [
-  { url: 'https://www.facebook.com/reel/1234567890', orientation: 'vertical', title: 'Opening day' },
-  { url: 'https://www.youtube.com/watch?v=abc123', orientation: 'horizontal' },
-]
-```
+1. Sign in at netlify.com with GitHub → **Add new site → Import an existing project** → pick this repo.
+2. Branch to deploy: **`main`**. The build settings come from `netlify.toml` (build `npm run build`, publish `dist`).
+3. After the first deploy, note the address (e.g. `https://nexteye-solutions.netlify.app`) or connect your own
+   domain under **Domain management**.
+4. Under **Site configuration → Environment variables**, add `VITE_SITE_URL` = that address (no trailing slash)
+   and redeploy. This makes the link preview image (`public/og-image.jpg`) show on WhatsApp and Facebook.
 
-Supported: Facebook reels/videos, TikTok, YouTube (incl. Shorts), Instagram reels, and `.mp4` files in `public/`.
-Players load only when the visitor presses play. Links that cannot be embedded (e.g. `fb.watch/…` short links)
-show a "Watch on Facebook" button instead. Every video also shows a link to the original post.
+Every push to `main` then updates the live site automatically. Vercel and Cloudflare Pages work the same way
+(framework: Vite, output: `dist`).
 
-### Adding photos
+## Optional details still open
 
-1. Put the original photos in `media/<folder>/`, e.g. `media/chill-cafe/IMG_0412.jpg` (`media/` is not committed).
-2. Run `npm run optimize-images`. It writes web-sized `.webp` files and thumbnails to `public/portfolio/<folder>/`
-   and prints ready-to-paste entries with the correct width and height.
-3. Paste them into the entry's `images` (or `cover`) in `src/data/portfolio.ts` and replace each `alt` with a short description.
-
-### Sharing a project
-
-Each client or event can be linked directly: `https://<your-site>/#view/<id>`, e.g. `#view/chill-cafe`.
-
-## Still to confirm
-Tip: Facebook share links (`facebook.com/share/…`) can't play on the site. Open the link and copy the full
-address from the browser (`facebook.com/reel/<number>`) before adding it.
-Hospitality videos go in `hospitalityShowcase` and vehicle videos in `vehicleShowcase`, both in `src/data/portfolio.ts`.
-That tab shows no business names. Reels limited to Sri Lanka have no cover frame we can fetch, so they show the
-NextEye logo. Run `npm run grab-covers` on a computer in Sri Lanka to fetch their covers automatically
-(it uses Microsoft Edge or Chrome), then commit and push. For reels only logged-in viewers can see, run
-`npm run grab-covers -- --login`: log in to Facebook once in the window it opens (kept in `.fb-profile/`, never committed).
-Design posts that Facebook hides when logged out are listed in `scripts/pending-designs.json`; `npm run grab-designs`
-adds them to the Graphic Design tab with the same login.
-Facebook and TikTok videos open on their site in a new tab (`videoPlayback` in `src/data/site.ts`).
-Set one to `'embed'` to play them on the site where Facebook allows it.
-If a Facebook video shows "Unavailable: this video can't be embedded" (common for reels with licensed
-music), add `embeddable: false` to it: the card then opens the video on Facebook instead.
-
-- Google Maps link (`business.mapsUrl` in `src/data/site.ts`)
-- Photos for the grand openings, photo shoots, client projects and graphic design
-- Video links for the 13 clients in `src/data/portfolio.ts`
-- Process steps in `src/data/site.ts` are generic: adjust them to how you actually work
+- Google Maps link: `business.mapsUrl` in `src/data/site.ts` (empty = no map link)
+- CEO name spelling: `business.owner` in `src/data/site.ts` and the JSON-LD in `index.html`
+- The "How we work" steps in `src/data/site.ts` are generic: adjust them to how you work

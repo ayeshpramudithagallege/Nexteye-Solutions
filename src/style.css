@@ -279,8 +279,6 @@ em { font-style: normal; color: var(--red); }
 .project:hover .project__media svg { transform: scale(1.06); }
 .project__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, .55)); }
 .project__tag { position: absolute; z-index: 2; top: 1rem; left: 1rem; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(0, 0, 0, .55); color: #fff; backdrop-filter: blur(6px); padding: .4rem .7rem; border-radius: 999px; }
-.project__stat { position: absolute; z-index: 2; left: 1.2rem; bottom: 1.1rem; font-family: var(--f-display); font-size: clamp(1.6rem, 1.2rem + .9vw, 2.2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
-.project__stat small { display: block; font-family: var(--f-body); font-size: .8rem; font-weight: 600; letter-spacing: 0; opacity: .75; margin-top: .3rem; }
 .project .corner { z-index: 2; border-color: #fff; width: 18px; height: 18px; opacity: 0; transition: opacity .4s, transform .5s var(--ease-out); }
 .project .corner.tl { top: 12px; left: 12px; transform: translate(-8px, -8px); }
 .project .corner.tr { top: 12px; right: 12px; transform: translate(8px, -8px); }
@@ -290,7 +288,6 @@ em { font-style: normal; color: var(--red); }
 .project__body { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; }
 .project h3 { font-size: 1.1rem; letter-spacing: -0.02em; line-height: 1.2; }
 .project__meta { font-size: .88rem; color: var(--muted-dark); margin: .35rem 0 0; }
-.project__idx { font-family: var(--f-mono); font-size: .8rem; color: var(--muted-dark); }
 
 /* ---------- PROCESS ---------- */
 .process { background: var(--paper); color: var(--ink); padding: var(--section-y) 0; }
@@ -435,7 +432,7 @@ em { font-style: normal; color: var(--red); }
 /* =================================================================== */
 .manifesto__foot strong.is-text { font-size: clamp(1.1rem, .95rem + .6vw, 1.5rem); line-height: 1.3; padding-top: .35rem; }
 
-/* ---------- client / event cards ---------- */
+/* ---------- event cards ---------- */
 .project__media { display: block; }
 .project__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
 .project:hover .project__media img { transform: scale(1.05); }
@@ -443,12 +440,10 @@ em { font-style: normal; color: var(--red); }
 .project__title { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.02em; line-height: 1.2; }
 .project__meta { display: block; }
 .project__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin-top: .45rem; font-size: .9rem; color: var(--muted-dark); }
-.project__count, .project__soon { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
-.project__count { color: #fff; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); padding: .4rem .7rem; border-radius: 999px; }
-.project__soon { color: rgba(255, 255, 255, .6); }
+.project__count, .project__count { color: #fff; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); padding: .4rem .7rem; border-radius: 999px; }
 .project:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 18px; }
 
-/* branded name tile used while a client has no cover photo */
+/* branded name tile used while an event has no cover photo */
 .tile { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
   background:
     radial-gradient(70% 55% at 50% 42%, rgba(227, 20, 27, .28), transparent 70%),
@@ -458,11 +453,6 @@ em { font-style: normal; color: var(--red); }
 .tile__mono { font-family: var(--f-display); font-weight: 700; font-size: clamp(3.5rem, 2rem + 5vw, 6.5rem); letter-spacing: -0.06em; color: rgba(255, 255, 255, .92); text-shadow: 0 10px 40px rgba(0, 0, 0, .4); transition: transform 1s var(--ease-out); }
 .tile__ring { position: absolute; width: 74%; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, .18); animation: spin 40s linear infinite; }
 .project:hover .tile__mono { transform: scale(1.06); }
-.cat--hospitality { --tile: #2a0b0d; }
-.cat--video-production { --tile: #17181b; }
-.cat--vehicle { --tile: #101114; }
-.cat--short-videos { --tile: #1d1416; }
-.cat--additional { --tile: #18181a; }
 
 /* ---------- portfolio explorer ---------- */
 .portfolio { background: var(--paper); color: var(--ink); padding: var(--section-y) 0; }
@@ -477,7 +467,7 @@ em { font-style: normal; color: var(--red); }
 .panel__intro { margin: 0 0 1.8rem; color: var(--muted-light); max-width: 40rem; }
 .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
 .portfolio .project { width: auto; min-width: 0; color: var(--ink); }
-.portfolio .project__meta, .portfolio .project__idx, .portfolio .project__desc { color: var(--muted-light); }
+.portfolio .project__meta, .portfolio .project__desc { color: var(--muted-light); }
 .project--event .project__media { aspect-ratio: 4 / 3; }
 /* Vertical reel covers: keep faces and signage in frame when cropped to 4:3. */
 .project--event .project__media img { object-position: 50% 15%; }

@@ -1,12 +1,6 @@
-import { services } from '../data/services';
 import { socials } from '../data/site';
-import type { Client, ClientCategoryId, DesignItem, EventItem, ImageItem } from '../data/types';
-import { esc, initials, pad, plural } from './utils';
-
-export const clientCategoryName = (c: ClientCategoryId) =>
-  services.find((s) => s.clientCategory === c)?.name ?? '';
-export const clientCategoryShort = (c: ClientCategoryId) =>
-  services.find((s) => s.clientCategory === c)?.short ?? '';
+import type { DesignItem, EventItem, ImageItem } from '../data/types';
+import { esc, initials, plural } from './utils';
 
 const CORNERS = '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>';
 
@@ -25,24 +19,6 @@ function mediaSummary(images: number, videos: number) {
   if (videos) parts.push(plural(videos, 'video'));
   if (images) parts.push(plural(images, 'photo'));
   return parts.join(' · ');
-}
-
-/** Client card: used in the featured carousel and in portfolio grids. */
-export function clientCard(c: Client, i: number, variant: 'feature' | 'grid' = 'feature') {
-  const imgs = c.images?.length ?? 0;
-  const summary = mediaSummary(imgs, c.videos.length);
-  return `<button type="button" class="project project--${variant} cat--${c.category}" style="--pi:${i}" data-view="${esc(c.id)}">
-    <span class="project__media">
-      ${c.cover ? img(c.cover, { thumb: true }) : monogram(c.name)}
-      <span class="project__tag">${esc(clientCategoryShort(c.category))}</span>
-      ${summary ? `<span class="project__count">${esc(summary)}</span>` : '<span class="project__soon">Work coming soon</span>'}
-      ${CORNERS}
-    </span>
-    <span class="project__body">
-      <span><span class="project__title">${esc(c.name)}</span><span class="project__meta">${esc(c.location ?? clientCategoryName(c.category))}</span></span>
-      <span class="project__idx">${pad(i + 1)}</span>
-    </span>
-  </button>`;
 }
 
 /** Event card: grand openings and photo shoots. */

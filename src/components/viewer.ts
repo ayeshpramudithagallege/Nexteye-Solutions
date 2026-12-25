@@ -26,7 +26,7 @@ let hooks: Hooks = {};
 export const setViewerHooks = (h: Hooks) => (hooks = h);
 
 /* ------------------------------------------------------------------ */
-/* Project view: a client's videos or an event's gallery               */
+/* Project view: an event's videos and photos                          */
 /* ------------------------------------------------------------------ */
 const view = document.createElement('dialog');
 view.className = 'viewer';

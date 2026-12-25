@@ -1,9 +1,9 @@
-import { clients, designCategories, designs, grandOpenings, photoCategories, photoEvents, showcases } from '../data/portfolio';
+import { designCategories, designs, grandOpenings, photoCategories, photoEvents, showcases } from '../data/portfolio';
 import { activeServices } from '../data/services';
 import { business, copy, socials, whatsappLink } from '../data/site';
 import type { Service } from '../data/types';
 import { art } from './art';
-import { clientCard, clientCategoryName, designTile, emptyState, eventCard } from './cards';
+import { designTile, emptyState, eventCard } from './cards';
 import { videoFigure } from './media';
 import type { ViewContent } from './viewer';
 import { $, $$, esc, pad, plural } from './utils';
@@ -11,21 +11,9 @@ import { $, $$, esc, pad, plural } from './utils';
 const BOLT = '<svg class="i-bolt" aria-hidden="true"><use href="#bolt"/></svg>';
 const THEMES = ['ink', 'red', 'paper', 'graphite'];
 
-/* Every client and event that can be opened in the project view, by id. */
+/* Every event that can be opened in the project view, by id. */
 const photoLabel = (id?: string) => photoCategories.find((c) => c.id === id)?.label ?? 'Photography';
 export function findView(id: string): ViewContent | null {
-  const c = clients.find((x) => x.id === id);
-  if (c)
-    return {
-      id,
-      kicker: clientCategoryName(c.category),
-      title: c.name,
-      meta: c.location,
-      description: c.description,
-      videos: c.videos,
-      images: c.images ?? [],
-      emptyLabel: `Videos for ${c.name}`,
-    };
   const g = grandOpenings.find((x) => x.id === id);
   const p = photoEvents.find((x) => x.id === id);
   const e = g ?? p;
@@ -52,7 +40,6 @@ export function renderTicker() {
 
 function serviceTags(s: Service): string[] {
   if (s.portfolio === 'photo-events') return photoCategories.map((c) => c.label.replace(' Photography', ''));
-  if (s.portfolio === 'clients') return clients.filter((c) => c.category === s.clientCategory).map((c) => c.name);
   if (s.portfolio === 'design') return designCategories.filter((c) => designs.some((d) => d.category === c.id)).map((c) => c.label);
   // Categories only, never business names; a single category would just repeat the service name.
   if (s.portfolio === 'showcase') {
@@ -104,12 +91,6 @@ function panelContent(s: Service): string {
         <div class="pgrid" data-filter-grid="photo">${photoEvents.map((e, i) => eventCard(e, i, photoLabel(e.category))).join('')}</div>
         <div data-filter-empty="photo" ${photoEvents.length ? 'hidden' : ''}>${emptyState('Photo shoots')}</div>`;
     }
-    case 'clients': {
-      const list = clients.filter((c) => c.category === s.clientCategory);
-      return list.length
-        ? `<div class="pgrid">${list.map((c, i) => clientCard(c, i, 'grid')).join('')}</div>`
-        : emptyState(`${s.name} projects`);
-    }
     case 'showcase': {
       const groups = (showcases[s.id] ?? []).filter((g) => g.videos.length);
       if (!groups.length) return emptyState(`${s.name} videos`);
@@ -139,8 +120,7 @@ function serviceCount(s: Service): number {
   if (s.portfolio === 'events') return grandOpenings.length;
   if (s.portfolio === 'photo-events') return photoEvents.length;
   if (s.portfolio === 'design') return designs.length;
-  if (s.portfolio === 'showcase') return (showcases[s.id] ?? []).reduce((n, g) => n + g.videos.length, 0);
-  return clients.filter((c) => c.category === s.clientCategory).length;
+  return (showcases[s.id] ?? []).reduce((n, g) => n + g.videos.length, 0);
 }
 
 export function renderPortfolio() {

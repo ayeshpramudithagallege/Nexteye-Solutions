@@ -1,4 +1,4 @@
-import type { Client, DesignCategoryId, DesignItem, EventItem, PhotoCategoryId, ShowcaseGroup } from './types';
+import type { DesignCategoryId, DesignItem, EventItem, PhotoCategoryId, ShowcaseGroup } from './types';
 
 /*
  * PORTFOLIO CONTENT
@@ -12,7 +12,7 @@ import type { Client, DesignCategoryId, DesignItem, EventItem, PhotoCategoryId, 
  */
 
 /* ---------------------------------------------------------------- */
-/* 1. Grand Opening Coverage: one entry per event                    */
+/* Grand Opening Coverage: one entry per event                       */
 /* ---------------------------------------------------------------- */
 export const grandOpenings: EventItem[] = [
   // Newest first. Photos: add cover and images once they are optimised (see README).
@@ -86,7 +86,7 @@ export const grandOpenings: EventItem[] = [
 ];
 
 /* ---------------------------------------------------------------- */
-/* 2. Photography & Photo Shoots                                     */
+/* Photography & Photo Shoots                                        */
 /* ---------------------------------------------------------------- */
 export const photoCategories: { id: PhotoCategoryId; label: string }[] = [
   { id: 'birthday', label: 'Birthday Photography' },
@@ -188,7 +188,7 @@ export const photoEvents: EventItem[] = [
 ];
 
 /* ---------------------------------------------------------------- */
-/* 3. Restaurant & Hospitality: best work by type, no business names */
+/* Restaurant & Hospitality: best work by type, no business names   */
 /* ---------------------------------------------------------------- */
 export const hospitalityShowcase: ShowcaseGroup[] = [
   {
@@ -236,7 +236,7 @@ export const hospitalityShowcase: ShowcaseGroup[] = [
   },
 ];
 /* ---------------------------------------------------------------- */
-/* 5. Vehicle shoots                                                  */
+/* Vehicle shoots                                                     */
 /* ---------------------------------------------------------------- */
 export const vehicleShowcase: ShowcaseGroup[] = [
   {
@@ -281,7 +281,7 @@ export const vehicleShowcase: ShowcaseGroup[] = [
 ];
 
 /* ---------------------------------------------------------------- */
-/* 4. Video production                                                */
+/* Video production, by category                                     */
 /* ---------------------------------------------------------------- */
 export const videoProductionShowcase: ShowcaseGroup[] = [
   {
@@ -413,7 +413,7 @@ export const videoProductionShowcase: ShowcaseGroup[] = [
 ];
 
 /* ---------------------------------------------------------------- */
-/* 6. Street interviews                                               */
+/* Street interviews                                                  */
 /* ---------------------------------------------------------------- */
 export const streetInterviewShowcase: ShowcaseGroup[] = [
   {
@@ -435,7 +435,7 @@ export const streetInterviewShowcase: ShowcaseGroup[] = [
 ];
 
 /* ---------------------------------------------------------------- */
-/* 7. Short videos                                                    */
+/* Short videos                                                      */
 /* ---------------------------------------------------------------- */
 export const shortVideoShowcase: ShowcaseGroup[] = [
   {
@@ -455,7 +455,8 @@ export const shortVideoShowcase: ShowcaseGroup[] = [
   },
 ];
 
-/** Services whose tab shows videos grouped by type (portfolio: 'showcase'), by service id. */
+/** Videos for each service whose tab is a showcase (portfolio: 'showcase'), by service id.
+ * Each group is shown under its own heading. */
 export const showcases: Record<string, ShowcaseGroup[]> = {
   hospitality: hospitalityShowcase,
   'video-production': videoProductionShowcase,
@@ -465,43 +466,7 @@ export const showcases: Record<string, ShowcaseGroup[]> = {
 };
 
 /* ---------------------------------------------------------------- */
-/* Client projects                                                    */
-/* ---------------------------------------------------------------- */
-export const clients: Client[] = [
-  // 3. Restaurant & Hospitality Promotions
-  { id: 'chill-cafe', name: 'Chill Cafe', category: 'hospitality', videos: [] },
-  { id: 'solara-bloom-villas', name: 'Solara Bloom Villas', category: 'hospitality', videos: [] },
-  { id: 'kalathea-hikkaduwa', name: 'Kalathea Hikkaduwa', category: 'hospitality', videos: [] },
-  { id: 'deep-seafood', name: 'Deep Seafood', category: 'hospitality', videos: [] },
-  { id: 'shallow', name: 'Shallow', category: 'hospitality', videos: [] },
-
-  // 4. Video Production
-  { id: 'bestbuy', name: 'BestBuy', category: 'video-production', videos: [] },
-  { id: 'star-bag', name: 'Star Bag', category: 'video-production', videos: [] },
-  { id: 'priyantha-tire-auto', name: 'Priyantha Tire Auto', category: 'video-production', videos: [] },
-
-  // 5. Vehicle Video Shoots
-  { id: 'tharusha-holding', name: 'Tharusha Holding', category: 'vehicle', videos: [] },
-  { id: 'ravi-auto-hub', name: 'Ravi Auto Hub', category: 'vehicle', videos: [] },
-  { id: 'vijayamuni-motors', name: 'Vijayamuni Motors', category: 'vehicle', videos: [] },
-
-  // 7. Short Videos & Creative Productions
-  { id: 'sellx', name: 'SellX', category: 'short-videos', videos: [] },
-  { id: 'mobile-vision', name: 'Mobile Vision', category: 'short-videos', videos: [] },
-];
-
-/*
- * Adding videos to a client, for example:
- *   { id: 'chill-cafe', name: 'Chill Cafe', category: 'hospitality',
- *     cover: { src: '/portfolio/chill-cafe/cover.webp', alt: 'Chill Cafe interior', width: 1200, height: 1500 },
- *     videos: [
- *       { url: 'https://www.facebook.com/reel/1234567890', orientation: 'vertical', title: 'Weekend menu reel' },
- *       { url: 'https://www.youtube.com/watch?v=abc123', orientation: 'horizontal' },
- *     ] },
- */
-
-/* ---------------------------------------------------------------- */
-/* 8. Graphic Design                                                 */
+/* Graphic Design                                                   */
 /* ---------------------------------------------------------------- */
 /** Filters only appear for categories that contain at least one design. */
 export const designCategories: { id: DesignCategoryId; label: string }[] = [
