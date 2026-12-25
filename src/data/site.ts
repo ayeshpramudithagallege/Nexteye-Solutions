@@ -57,13 +57,23 @@ export const copy = {
     'NextEye Solutions is a digital marketing studio based in Sri Lanka. Since 2020 we have been filming grand openings, photographing events and producing videos and designs for restaurants, villas, shops and vehicle dealers, so local brands can reach the next level.',
   /** Words in aboutText to highlight in red (matched case-insensitively, punctuation ignored). */
   aboutHighlight: ['reach', 'the', 'next', 'level'],
-  /**
-   * How a project runs. Generic on purpose: edit to match how you actually work.
-   */
+  /** How we work: the four steps shown in section 04, in order. */
   process: [
-    { title: 'Brief', text: 'Tell us about the event, venue or product, the date, and where the content will be posted.' },
-    { title: 'Shoot', text: 'We capture photos and video on location, on the day.' },
-    { title: 'Edit', text: 'Footage becomes reels, promotional videos, photo galleries or designs.' },
-    { title: 'Deliver', text: 'You receive the final files, ready to share on your pages.' },
+    {
+      title: 'Discover',
+      text: 'We start with a face-to-face or online meeting to understand your business, goals, target audience, current challenges and expectations. This helps us gain a clear picture of your brand and its potential.',
+    },
+    {
+      title: 'Strategise',
+      text: 'Based on your requirements, we develop the most suitable growth strategy for your business. We present a tailored content plan and marketing proposal outlining our recommended approach, deliverables and objectives.',
+    },
+    {
+      title: 'Execute',
+      text: 'Once the proposal is approved, our team gets to work. We assign a dedicated team to your business and begin implementing the agreed marketing strategy, from content creation to campaign management and digital execution.',
+    },
+    {
+      title: 'Analyse & Grow',
+      text: 'At the end of each month, we provide a detailed performance report highlighting completed activities, achieved targets, campaign results, audience growth and key performance insights. We use these insights to refine our strategy and plan the next steps for continuous growth.',
+    },
   ],
 };
