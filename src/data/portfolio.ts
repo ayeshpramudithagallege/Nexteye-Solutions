@@ -175,6 +175,15 @@ export const photoEvents: EventItem[] = [
     images: [],
     videos: [],
     photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid031brZV7Lx1q9iwUrQkbN8ffq26NybWT3ZAa4VmoqN587ZLkB5dZKYr5zXRwK5K5K7l&id=61585415642580',
+  },  {
+    id: 'clothing-brand-photo-shoot',
+    name: 'Clothing Brand Photo Shoot',
+    category: 'other',
+    description: 'Fashion photo shoot for a Sri Lankan musicwear clothing brand.',
+    cover: { src: '/portfolio/clothing-brand-photo-shoot/cover.webp', alt: 'Two models in white printed T-shirts, one wearing headphones', width: 394, height: 525 },
+    images: [],
+    videos: [],
+    photosUrl: 'https://www.facebook.com/permalink.php?story_fbid=pfbid0p547XfXVnvQhzUDeqmNqtKxrxPxRcNWmUurjNu9qjdtCiiXn58T6bqtEJifGDeYBl&id=61573866092053',
   },
 ];
 
@@ -300,6 +309,11 @@ export const videoProductionShowcase: ShowcaseGroup[] = [
       { url: 'https://www.facebook.com/reel/1775177263612072', orientation: 'vertical', poster: '/portfolio/video-production/fb-1775177263612072.webp' },
       { url: 'https://www.facebook.com/reel/1790180172007903', orientation: 'vertical', poster: '/portfolio/video-production/fb-1790180172007903.webp' },
       { url: 'https://www.facebook.com/reel/1279883665200885', orientation: 'vertical', poster: '/portfolio/video-production/fb-1279883665200885.webp' },
+      { url: 'https://www.facebook.com/reel/1372729380984519', orientation: 'vertical', poster: '/portfolio/video-production/fb-1372729380984519.webp' },
+      { url: 'https://www.facebook.com/reel/884223253958582', orientation: 'vertical', poster: '/portfolio/video-production/fb-884223253958582.webp' },
+      { url: 'https://www.facebook.com/reel/1188946253836513', orientation: 'vertical', poster: '/portfolio/video-production/fb-1188946253836513.webp' },
+      { url: 'https://www.facebook.com/reel/1812294487566189', orientation: 'vertical', poster: '/portfolio/video-production/fb-1812294487566189.webp' },
+      { url: 'https://www.facebook.com/reel/1977086146294313', orientation: 'vertical', poster: '/portfolio/video-production/fb-1977086146294313.webp' },
     ],
   },
   {
@@ -385,6 +399,8 @@ export const videoProductionShowcase: ShowcaseGroup[] = [
       { url: 'https://www.facebook.com/reel/1122041130599761', orientation: 'vertical', poster: '/portfolio/video-production/fb-1122041130599761.webp' },
       { url: 'https://www.facebook.com/reel/2491392987951005', orientation: 'vertical', poster: '/portfolio/video-production/fb-2491392987951005.webp' },
       { url: 'https://www.facebook.com/reel/1264590662543754', orientation: 'vertical', poster: '/portfolio/video-production/fb-1264590662543754.webp' },
+      { url: 'https://www.facebook.com/reel/2304011200172552', orientation: 'vertical', poster: '/portfolio/video-production/fb-2304011200172552.webp' },
+      { url: 'https://www.facebook.com/reel/1184367007509019', orientation: 'vertical', poster: '/portfolio/video-production/fb-1184367007509019.webp' },
     ],
   },
 ];
