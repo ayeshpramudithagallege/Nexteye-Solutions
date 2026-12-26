@@ -23,9 +23,9 @@ export const grandOpenings: EventItem[] = [
     description:
       "Grand opening event coverage with professional photography and promotional videos. NextEye Solutions also handles digital marketing for Best Buy's Galle Branch.",
     /** Cover frame of the Facebook reel. */
-    cover: { src: '/portfolio/best-buy-matara/reel-cover.webp', thumb: '/portfolio/best-buy-matara/reel-cover-thumb.webp', alt: 'Best Buy Matara Branch grand opening', width: 720, height: 1280 },
+    cover: { src: '/portfolio/best-buy-matara/opening-cover.webp', thumb: '/portfolio/best-buy-matara/opening-cover-thumb.webp', alt: 'Best Buy Matara Branch grand opening', width: 720, height: 1280 },
     images: [],
-    videos: [{ url: 'https://www.facebook.com/reel/29694628606836094', orientation: 'vertical', poster: '/portfolio/best-buy-matara/reel-cover-thumb.webp' }],
+    videos: [{ url: 'https://www.facebook.com/reel/29694628606836094', orientation: 'vertical', poster: '/portfolio/best-buy-matara/opening-cover-thumb.webp' }],
   },
   {
     id: 'kalathea-hikkaduwa-teaser',
