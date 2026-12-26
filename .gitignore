@@ -8,3 +8,6 @@ media/
 
 # Facebook login used by npm run grab-covers -- --login (never commit)
 .fb-profile/
+
+# Local settings (see .env.example)
+.env

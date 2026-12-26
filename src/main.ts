@@ -15,7 +15,7 @@ import {
   renderServices,
   renderTicker,
 } from './components/sections';
-import { $, $$, clamp, pad } from './components/utils';
+import { $, $$, clamp, esc, pad } from './components/utils';
 import { openLightbox, openView, setViewerHooks } from './components/viewer';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,7 +72,7 @@ const words = (() => {
     if (list.slice(i, i + n).map(clean).join(' ') === copy.aboutHighlight.join(' ').toLowerCase())
       for (let k = 0; k < n; k++) marked.add(i + k);
   });
-  el.innerHTML = list.map((w, i) => `<span class="w${marked.has(i) && hl.has(clean(w)) ? ' hl' : ''}">${w}</span>`).join(' ');
+  el.innerHTML = list.map((w, i) => `<span class="w${marked.has(i) && hl.has(clean(w)) ? ' hl' : ''}">${esc(w)}</span>`).join(' ');
   return $$('.w', el);
 })();
 
@@ -171,7 +171,14 @@ document.addEventListener('click', (e) => {
     return openLightbox(list, shown.indexOf(design));
   }
 });
-if (location.hash.startsWith('#view/')) showView(decodeURIComponent(location.hash.slice(6)));
+if (location.hash.startsWith('#view/')) {
+  // A malformed link (e.g. a stray %) must not stop the page from loading.
+  try {
+    showView(decodeURIComponent(location.hash.slice(6)));
+  } catch {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+}
 
 /* ---------------- Portfolio tabs ---------------- */
 const selectTab = initPortfolio(() => requestAnimationFrame(measure));
