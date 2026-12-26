@@ -66,7 +66,8 @@ const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentCol
  * Click-to-load video. Nothing from Facebook / TikTok / YouTube loads until
  * the visitor presses play, which keeps the page fast.
  */
-export function videoFigure(v: VideoItem, index: number): string {
+/** context: what the video shows, used for the cover's alt text (no business names in showcases). */
+export function videoFigure(v: VideoItem, index: number, context?: string): string {
   const parsed = parseVideo(v.url);
   const asLink = v.embeddable === false || videoPlayback[parsed.platform] === 'link';
   const p = asLink ? { ...parsed, embed: null } : parsed;
@@ -77,7 +78,7 @@ export function videoFigure(v: VideoItem, index: number): string {
     : '';
   // No cover frame available: show the NextEye logo so the card doesn't look broken.
   const poster = v.poster
-    ? `<img src="${esc(v.poster)}" alt="" loading="lazy" decoding="async" />`
+    ? `<img src="${esc(v.poster)}" alt="${esc(context ? `${context}: video ${index + 1} by NextEye Solutions` : title)}" loading="lazy" decoding="async" />`
     : '<img class="vid__brand" src="/logo-light-text.webp" alt="" width="440" height="155" loading="lazy" decoding="async" />';
 
   const face = p.embed

@@ -46,8 +46,16 @@ Hospitality videos show no business names; service cards list categories only, n
 2. Branch to deploy: **`main`**. The build settings come from `netlify.toml` (build `npm run build`, publish `dist`).
 3. After the first deploy, note the address (e.g. `https://nexteye-solutions.netlify.app`) or connect your own
    domain under **Domain management**.
-4. Under **Site configuration → Environment variables**, add `VITE_SITE_URL` = that address (no trailing slash)
-   and redeploy. This makes the link preview image (`public/og-image.jpg`) show on WhatsApp and Facebook.
+4. The site's address is `DEFAULT_SITE_URL` in `vite.config.ts` (now `https://nexteye-solutions.netlify.app`).
+   It is used for the canonical link, the WhatsApp/Facebook preview image, `sitemap.xml` and `robots.txt`,
+   which are generated on every build. When the domain is connected, change it there (or set `VITE_SITE_URL`
+   under **Site configuration → Environment variables**) and redeploy.
+
+### SEO checklist after going live
+
+- Add the site in Google Search Console (search.google.com/search-console) and submit `/sitemap.xml`.
+- Create a Google Business Profile with the same name, phone and website.
+- Link the website from the Facebook, Instagram, TikTok, YouTube and LinkedIn profiles.
 
 Every push to `main` then updates the live site automatically. Vercel and Cloudflare Pages work the same way
 (framework: Vite, output: `dist`).

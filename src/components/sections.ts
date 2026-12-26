@@ -98,7 +98,7 @@ function panelContent(s: Service): string {
         .map(
           (g) => `<section class="showcase" aria-labelledby="sc-${g.id}">
             <header class="showcase__head"><h3 id="sc-${g.id}">${esc(g.label)}</h3><span>${plural(g.videos.length, 'video')}</span></header>
-            <div class="vgrid vgrid--v showcase__grid">${g.videos.map((v, i) => videoFigure(v, i)).join('')}</div>
+            <div class="vgrid vgrid--v showcase__grid">${g.videos.map((v, i) => videoFigure(v, i, g.label)).join('')}</div>
           </section>`
         )
         .join('');

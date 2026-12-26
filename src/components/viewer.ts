@@ -44,7 +44,7 @@ export function openView(c: ViewContent) {
   const vertical = c.videos.filter((v) => v.orientation === 'vertical');
   const horizontal = c.videos.filter((v) => v.orientation === 'horizontal');
   const videoBlock = (list: VideoItem[], cls: string) =>
-    list.length ? `<div class="vgrid ${cls}">${list.map((v, i) => videoFigure(v, i)).join('')}</div>` : '';
+    list.length ? `<div class="vgrid ${cls}">${list.map((v, i) => videoFigure(v, i, c.title)).join('')}</div>` : '';
 
   // Photos that live on Facebook: the cover links to the post.
   const album = c.photosUrl && !c.videos.length && !c.images.length && c.cover;
