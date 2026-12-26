@@ -458,8 +458,7 @@ em { font-style: normal; color: var(--red); }
 /* ---------- portfolio explorer ---------- */
 .portfolio { background: var(--paper); color: var(--ink); padding: var(--section-y) 0; }
 .portfolio .section-head .label { color: var(--muted-light); }
-.tabs { display: flex; gap: .5rem; overflow-x: auto; padding: .25rem var(--gutter) 1rem; margin-bottom: 1.5rem; scrollbar-width: none; scroll-padding: 0 var(--gutter); }
-.tabs::-webkit-scrollbar { display: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; padding: .25rem var(--gutter) 1rem; margin-bottom: 1.5rem; }
 .tab { flex: none; font: inherit; font-weight: 700; font-size: .9rem; color: var(--ink); background: transparent; border: 1.5px solid var(--line-light); border-radius: 999px; padding: .65rem 1.1rem; cursor: pointer; transition: background-color .3s, color .3s, border-color .3s; white-space: nowrap; }
 .tab small, .filter small { font-family: var(--f-mono); font-weight: 400; font-size: .72rem; opacity: .6; margin-left: .3rem; }
 .tab:hover { border-color: var(--ink); }
@@ -653,4 +652,12 @@ em { font-style: normal; color: var(--red); }
 @media (pointer: coarse) {
   .card__link, .social, .contact__details a { position: relative; }
   .card__link::after, .social::after, .contact__details a::after { content: ''; position: absolute; inset: -10px -6px; }
+}
+
+/* phones: all portfolio tabs visible at once, in two columns */
+@media (max-width: 600px) {
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+  .tab { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 .25rem; min-height: 3.1rem; border-radius: 12px; font-size: .8rem; padding: .5rem .6rem; white-space: normal; line-height: 1.2; text-align: center; }
+  .tab small { margin-left: 0; }
+  .tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }

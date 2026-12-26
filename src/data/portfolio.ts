@@ -25,7 +25,7 @@ export const grandOpenings: EventItem[] = [
     /** Cover frame of the Facebook reel. */
     cover: { src: '/portfolio/best-buy-matara/reel-cover.webp', thumb: '/portfolio/best-buy-matara/reel-cover-thumb.webp', alt: 'Best Buy Matara Branch grand opening', width: 720, height: 1280 },
     images: [],
-    videos: [{ url: 'https://www.facebook.com/reel/1930622598091993', orientation: 'vertical', poster: '/portfolio/best-buy-matara/reel-cover-thumb.webp' }],
+    videos: [{ url: 'https://www.facebook.com/reel/29694628606836094', orientation: 'vertical', poster: '/portfolio/best-buy-matara/reel-cover-thumb.webp' }],
   },
   {
     id: 'kalathea-hikkaduwa-teaser',
