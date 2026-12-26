@@ -46,7 +46,7 @@ Hospitality videos show no business names; service cards list categories only, n
 2. Branch to deploy: **`main`**. The build settings come from `netlify.toml` (build `npm run build`, publish `dist`).
 3. After the first deploy, note the address (e.g. `https://nexteye-solutions.netlify.app`) or connect your own
    domain under **Domain management**.
-4. The site's address is `DEFAULT_SITE_URL` in `vite.config.ts` (now `https://nexteye-solutions.netlify.app`).
+4. The site's address is `DEFAULT_SITE_URL` in `vite.config.ts` (now `https://www.nexteyesolutions.com`).
    It is used for the canonical link, the WhatsApp/Facebook preview image, `sitemap.xml` and `robots.txt`,
    which are generated on every build. When the domain is connected, change it there (or set `VITE_SITE_URL`
    under **Site configuration → Environment variables**) and redeploy.

@@ -2,7 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 
 /** The live address, used for canonical links, social previews and the sitemap.
  *  Override with VITE_SITE_URL (e.g. on Netlify) once the domain is connected. */
-const DEFAULT_SITE_URL = 'https://nexteye-solutions.netlify.app';
+const DEFAULT_SITE_URL = 'https://www.nexteyesolutions.com';
 
 /** Writes robots.txt and sitemap.xml with the site's full address. */
 function seoFiles(site: string): Plugin {

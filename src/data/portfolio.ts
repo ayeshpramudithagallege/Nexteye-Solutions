@@ -525,8 +525,7 @@ export const websites: WebsiteItem[] = [
   {
     id: 'nexteye-solutions',
     domain: 'www.nexteyesolutions.com',
-    // Switch to https://www.nexteyesolutions.com once the domain is connected.
-    url: 'https://nexteye-solutions.netlify.app',
+    url: 'https://www.nexteyesolutions.com',
     note: 'Our own website',
     image: { src: '/portfolio/web/nexteye.webp', thumb: '/portfolio/web/nexteye-thumb.webp', alt: 'NextEye Solutions website home page', width: 1200, height: 750 },
   },
