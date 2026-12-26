@@ -40,25 +40,28 @@ npm run build        # production build into dist/
 
 Hospitality videos show no business names; service cards list categories only, never client names.
 
-## Publishing (Netlify, free)
+## Publishing (GitHub Pages)
 
-1. Sign in at netlify.com with GitHub → **Add new site → Import an existing project** → pick this repo.
-2. Branch to deploy: **`main`**. The build settings come from `netlify.toml` (build `npm run build`, publish `dist`).
-3. After the first deploy, note the address (e.g. `https://nexteye-solutions.netlify.app`) or connect your own
-   domain under **Domain management**.
-4. The site's address is `DEFAULT_SITE_URL` in `vite.config.ts` (now `https://www.nexteyesolutions.com`).
-   It is used for the canonical link, the WhatsApp/Facebook preview image, `sitemap.xml` and `robots.txt`,
-   which are generated on every build. When the domain is connected, change it there (or set `VITE_SITE_URL`
-   under **Site configuration → Environment variables**) and redeploy.
+`.github/workflows/deploy.yml` builds the site and publishes it on every push to **`main`**.
+
+One-time setup:
+1. Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+   (GitHub Pages needs a public repository, or GitHub Pro for a private one.)
+2. Same page, **Custom domain**: `www.nexteyesolutions.com` (also kept in `public/CNAME`), then tick
+   **Enforce HTTPS** once the certificate is ready.
+3. DNS at Porkbun: `CNAME` record `www` → `ayeshpramudithagallege.github.io`, and four `A` records for the bare
+   domain → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+
+The site's address is `DEFAULT_SITE_URL` in `vite.config.ts` (now `https://www.nexteyesolutions.com`). It is used
+for the canonical link, the WhatsApp/Facebook preview image, `sitemap.xml` and `robots.txt`, which are generated on
+every build. GitHub Pages cannot send security headers, so the build adds the Content Security Policy and referrer
+policy as `<meta>` tags (`securityMeta` in `vite.config.ts`).
 
 ### SEO checklist after going live
 
 - Add the site in Google Search Console (search.google.com/search-console) and submit `/sitemap.xml`.
 - Create a Google Business Profile with the same name, phone and website.
 - Link the website from the Facebook, Instagram, TikTok, YouTube and LinkedIn profiles.
-
-Every push to `main` then updates the live site automatically. Vercel and Cloudflare Pages work the same way
-(framework: Vite, output: `dist`).
 
 ## Optional details still open
 
