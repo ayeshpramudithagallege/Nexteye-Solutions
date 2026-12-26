@@ -1,4 +1,4 @@
-import type { DesignCategoryId, DesignItem, EventItem, PhotoCategoryId, ShowcaseGroup } from './types';
+import type { WebsiteItem, DesignCategoryId, DesignItem, EventItem, PhotoCategoryId, ShowcaseGroup } from './types';
 
 /*
  * PORTFOLIO CONTENT
@@ -509,4 +509,37 @@ export const designs: DesignItem[] = [
   { id: 'mothers-day-post', category: 'social-media', image: { src: '/portfolio/design/mothers-day-post.webp', thumb: '/portfolio/design/mothers-day-post-thumb.webp', alt: 'Social media post design', width: 1254, height: 1254 } },
   { id: 'sales-vacancy-post', category: 'social-media', image: { src: '/portfolio/design/sales-vacancy-post.webp', thumb: '/portfolio/design/sales-vacancy-post-thumb.webp', alt: 'Social media post design', width: 1440, height: 1800 } },
   { id: 'vesak-greeting-post', category: 'social-media', image: { src: '/portfolio/design/vesak-greeting-post.webp', thumb: '/portfolio/design/vesak-greeting-post-thumb.webp', alt: 'Social media post design', width: 1254, height: 1254 } },
+];
+
+/* ---------------------------------------------------------------- */
+/* Web development & maintenance                                      */
+/* ---------------------------------------------------------------- */
+/** Shown above the sample websites. */
+export const websiteStats = [
+  { value: 10, label: 'Websites designed' },
+  { value: 12, label: 'Websites maintained' },
+];
+
+/** Sample websites: home-page screenshots (1440 x 900) in public/portfolio/web/. */
+export const websites: WebsiteItem[] = [
+  {
+    id: 'nexteye-solutions',
+    domain: 'www.nexteyesolutions.com',
+    // Switch to https://www.nexteyesolutions.com once the domain is connected.
+    url: 'https://nexteye-solutions.netlify.app',
+    note: 'Our own website',
+    image: { src: '/portfolio/web/nexteye.webp', thumb: '/portfolio/web/nexteye-thumb.webp', alt: 'NextEye Solutions website home page', width: 1200, height: 750 },
+  },
+  {
+    id: 'solara-bloom-villas',
+    domain: 'www.solarabloomvillas.com',
+    url: 'https://www.solarabloomvillas.com',
+    image: { src: '/portfolio/web/solarabloom.webp', thumb: '/portfolio/web/solarabloom-thumb.webp', alt: 'Solara Bloom Villas website home page', width: 1200, height: 750 },
+  },
+  {
+    id: 'cinnamon-hikka-villa',
+    domain: 'www.cinnamonhikkavilla.com',
+    url: 'https://www.cinnamonhikkavilla.com',
+    image: { src: '/portfolio/web/cinnamonhikka.webp', thumb: '/portfolio/web/cinnamonhikka-thumb.webp', alt: 'Cinnamon Hikka Villa website home page', width: 1200, height: 750 },
+  },
 ];

@@ -1,9 +1,9 @@
-import { designCategories, designs, grandOpenings, photoCategories, photoEvents, showcases } from '../data/portfolio';
+import { websiteStats, websites, designCategories, designs, grandOpenings, photoCategories, photoEvents, showcases } from '../data/portfolio';
 import { activeServices } from '../data/services';
 import { business, copy, socials, whatsappLink } from '../data/site';
 import type { Service } from '../data/types';
 import { art } from './art';
-import { designTile, emptyState, eventCard } from './cards';
+import { designTile, emptyState, eventCard, websiteCard } from './cards';
 import { videoFigure } from './media';
 import type { ViewContent } from './viewer';
 import { $, $$, esc, pad, plural } from './utils';
@@ -103,6 +103,11 @@ function panelContent(s: Service): string {
         )
         .join('');
     }
+    case 'websites':
+      return `<div class="sitestats">${websiteStats
+        .map((x) => `<div><strong data-count="${x.value}" data-suffix="+">${x.value}+</strong><span>${esc(x.label)}</span></div>`)
+        .join('')}</div>
+        ${websites.length ? `<div class="sites">${websites.map((w, i) => websiteCard(w, i)).join('')}</div>` : emptyState('Website samples')}`;
     case 'design': {
       const used = designCategories
         .map((c) => ({ ...c, count: designs.filter((d) => d.category === c.id).length }))
@@ -120,6 +125,7 @@ function serviceCount(s: Service): number {
   if (s.portfolio === 'events') return grandOpenings.length;
   if (s.portfolio === 'photo-events') return photoEvents.length;
   if (s.portfolio === 'design') return designs.length;
+  if (s.portfolio === 'websites') return websites.length;
   return (showcases[s.id] ?? []).reduce((n, g) => n + g.videos.length, 0);
 }
 

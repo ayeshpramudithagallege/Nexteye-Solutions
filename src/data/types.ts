@@ -71,9 +71,21 @@ export interface DesignItem {
 }
 
 /** Visual for a service card: one of the line drawings in components/art.ts. */
-export type ArtKey = 'ribbon' | 'camera' | 'cup' | 'clapper' | 'car' | 'star' | 'phone' | 'pen' | 'mic';
+export type ArtKey = 'ribbon' | 'camera' | 'cup' | 'clapper' | 'car' | 'star' | 'phone' | 'pen' | 'mic' | 'browser';
 
-export type PortfolioKind = 'events' | 'photo-events' | 'design' | 'showcase';
+export type PortfolioKind = 'events' | 'photo-events' | 'design' | 'showcase' | 'websites';
+
+/** A website we built or look after: a home-page screenshot that links to the live site. */
+export interface WebsiteItem {
+  id: string;
+  /** Address shown on the card, e.g. www.example.com */
+  domain: string;
+  /** Link opened by "Visit website". */
+  url: string;
+  /** Optional small note under the address. */
+  note?: string;
+  image: ImageItem;
+}
 
 export interface Service {
   id: string;

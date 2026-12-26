@@ -1,5 +1,5 @@
 import { socials } from '../data/site';
-import type { DesignItem, EventItem, ImageItem } from '../data/types';
+import type { DesignItem, EventItem, ImageItem, WebsiteItem } from '../data/types';
 import { esc, initials, plural } from './utils';
 
 const CORNERS = '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>';
@@ -46,6 +46,20 @@ export function designTile(d: DesignItem, i: number, categoryLabel: string) {
     ${img(d.image, { thumb: true })}
     <span class="design__cap"><span>${esc(d.title ?? categoryLabel)}</span>${d.client ? `<small>${esc(d.client)}</small>` : ''}</span>
   </button>`;
+}
+
+/** Website card: the home page in a browser frame, linking to the live site. */
+export function websiteCard(w: WebsiteItem, i: number) {
+  return `<a class="site" style="--pi:${i}" href="${esc(w.url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(w.domain)} (opens in a new tab)">
+    <span class="site__frame">
+      <span class="site__bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(w.domain)}</span></span>
+      <span class="site__shot">${img(w.image, { thumb: true })}</span>
+    </span>
+    <span class="site__body">
+      <span><span class="site__domain">${esc(w.domain.replace(/^www\./, ''))}</span>${w.note ? `<span class="site__note">${esc(w.note)}</span>` : ''}</span>
+      <span class="site__go">Visit website <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>`;
 }
 
 /** Honest empty state for categories without published work yet. */

@@ -14,7 +14,7 @@ npm run build        # production build into dist/
 | File | What it holds |
 |---|---|
 | `src/data/site.ts` | Business details (phone, email, hours, CEO, client count), social links, page text |
-| `src/data/services.ts` | The 8 services: name, description, drawing, which portfolio tab they use |
+| `src/data/services.ts` | The 9 services: name, description, drawing, which portfolio tab they use |
 | `src/data/portfolio.ts` | All portfolio work: grand openings, photo shoots, video showcases, graphic designs |
 | `index.html` | Page structure, page title, Google/social descriptions |
 | `public/portfolio/` | Covers, thumbnails and design images |
@@ -33,6 +33,9 @@ npm run build        # production build into dist/
   `public/portfolio/design/` with a `-thumb.webp`, then add an entry to `designs` in `portfolio.ts`.
   Facebook posts hidden when logged out can be listed in `scripts/pending-designs.json` and fetched with
   `npm run grab-designs`.
+- **A website** (Web Development tab): save a 1440×900 screenshot of its home page as
+  `public/portfolio/web/<name>.webp` plus a 720-wide `<name>-thumb.webp`, then add an entry to `websites` in
+  `portfolio.ts`. The 10+ / 12+ figures are `websiteStats` in the same file.
 - **A grand opening or photo shoot**: copy an existing entry in `grandOpenings` or `photoEvents`.
 
 Hospitality videos show no business names; service cards list categories only, never client names.

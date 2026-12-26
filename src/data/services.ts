@@ -86,6 +86,17 @@ export const services: Service[] = [
     art: 'pen',
     portfolio: 'design',
   },
+  {
+    id: 'web-development',
+    enabled: true,
+    name: 'Web Development & Maintenance',
+    short: 'Web Development',
+    description:
+      'Website design, development and ongoing maintenance for businesses: fast, mobile-friendly websites, kept up to date and running smoothly.',
+    art: 'browser',
+    /** Sample sites from websites in portfolio.ts; the figures come from websiteStats. */
+    portfolio: 'websites',
+  },
 ];
 
 export const activeServices = services.filter((s) => s.enabled && s.name.trim() !== '');
